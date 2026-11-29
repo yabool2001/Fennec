@@ -118,7 +118,7 @@ object AppGlobalState {
 }
 
 enum class AppState {
-    MAIN_SETUP, CHAPTERS, LEARNING_OPTIONS, LABELLING_GAME, FAVORITES
+    MAIN_SETUP, CHAPTERS, LEARNING_OPTIONS, LABELLING_GAME, FAVORITES, MENU
 }
 
 @Composable
@@ -132,6 +132,7 @@ fun FennecApp(modifier: Modifier = Modifier) {
             AppState.LEARNING_OPTIONS -> AppState.CHAPTERS
             AppState.LABELLING_GAME -> AppState.LEARNING_OPTIONS
             AppState.FAVORITES -> AppState.MAIN_SETUP
+            AppState.MENU -> AppState.MAIN_SETUP
             AppState.MAIN_SETUP -> AppState.MAIN_SETUP
         }
     }
@@ -141,6 +142,7 @@ fun FennecApp(modifier: Modifier = Modifier) {
             MainSetupScreen(
                 onNextClicked = { currentState = AppState.CHAPTERS },
                 onFavoritesClicked = { currentState = AppState.FAVORITES },
+                onMenuClicked = { currentState = AppState.MENU },
                 modifier = modifier
             )
         }
@@ -175,6 +177,12 @@ fun FennecApp(modifier: Modifier = Modifier) {
                     currentState = AppState.LABELLING_GAME
                 },
                 onBackClicked = { currentState = AppState.MAIN_SETUP },
+                modifier = modifier
+            )
+        }
+        AppState.MENU -> {
+            MenuScreen(
+                onHomeClicked = { currentState = AppState.MAIN_SETUP },
                 modifier = modifier
             )
         }
@@ -389,6 +397,7 @@ fun loadTextbooks(context: Context, classNum: Int, subject: String): List<Textbo
 fun MainSetupScreen(
     onNextClicked: () -> Unit,
     onFavoritesClicked: () -> Unit,
+    onMenuClicked: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -408,11 +417,26 @@ fun MainSetupScreen(
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Fenek",
-            style = MaterialTheme.typography.displayLarge,
-            modifier = Modifier.padding(top = 12.dp, bottom = 6.dp)
-        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 12.dp, bottom = 6.dp, start = 16.dp, end = 16.dp)
+        ) {
+            Text(
+                text = "Fenek",
+                style = MaterialTheme.typography.displayLarge,
+                modifier = Modifier.align(Alignment.Center)
+            )
+            androidx.compose.material3.FilledTonalIconButton(
+                onClick = onMenuClicked,
+                modifier = Modifier.align(Alignment.CenterEnd)
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.outline_menu_24),
+                    contentDescription = "Menu"
+                )
+            }
+        }
 
         // 1 & 2. Wybór klasy i przedmiotu
         Text(
