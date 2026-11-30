@@ -852,18 +852,18 @@ fun LabellingGameScreen(
     val selectedChapter = AppGlobalState.selectedChapter
     val selectedLevel = AppGlobalState.selectedLevel
 
-    val isFundamenty = selectedLevel.equals("Fundamenty", ignoreCase = true)
+    val isPodstawy = selectedLevel.equals("Podstawy", ignoreCase = true)
 
-    val databaseFilename = if (isFundamenty) {
-        selectedChapter?.fundamentyDatabase ?: "bio_lekcje.json"
+    val databaseFilename = if (isPodstawy) {
+        selectedChapter?.podstawyDatabase ?: "bio_lekcje.json"
     } else {
-        selectedChapter?.doskonalenieDatabase ?: "bio_lekcje.json"
+        selectedChapter?.rozszerzenieDatabase ?: "bio_lekcje.json"
     }
 
-    val allowedLessonIds = if (isFundamenty) {
-        selectedChapter?.fundamentyLessonIds ?: emptyList()
+    val allowedLessonIds = if (isPodstawy) {
+        selectedChapter?.podstawyLessonIds ?: emptyList()
     } else {
-        selectedChapter?.doskonalenieLessonIds ?: emptyList()
+        selectedChapter?.rozszerzenieLessonIds ?: emptyList()
     }
 
     val statusColors = remember { loadStatusColors(context) }

@@ -113,7 +113,7 @@ object AppGlobalState {
     var selectedSubject: String by mutableStateOf("Biologia")
     var selectedTextbook: Textbook? by mutableStateOf(null)
     var selectedChapter: Chapter? by mutableStateOf(null)
-    var selectedLevel: String by mutableStateOf("Fundamenty")
+    var selectedLevel: String by mutableStateOf("Podstawy")
     var selectedMode: String by mutableStateOf("Nauka")
 }
 
@@ -196,10 +196,10 @@ data class Chapter(
     var isFavorite: Int = 0,
     val resFilename: String?,
     val imageResId: Int?,
-    val fundamentyDatabase: String = "bio_lekcje.json",
-    val fundamentyLessonIds: List<Int> = emptyList(),
-    val doskonalenieDatabase: String = "bio_lekcje.json",
-    val doskonalenieLessonIds: List<Int> = emptyList(),
+    val podstawyDatabase: String = "bio_lekcje.json",
+    val podstawyLessonIds: List<Int> = emptyList(),
+    val rozszerzenieDatabase: String = "bio_lekcje.json",
+    val rozszerzenieLessonIds: List<Int> = emptyList(),
     val textbookTitle: String = "",
     val subject: String = "",
     val classNum: Int = 6
@@ -323,31 +323,31 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                     context.resources.getIdentifier(chResFilename, "drawable", context.packageName)
                 } else 0
 
-                val fundamentyObj = chObj.optJSONObject("fundamenty")
-                val doskonalenieObj = chObj.optJSONObject("doskonalenie")
+                val podstawyObj = chObj.optJSONObject("podstawy")
+                val rozszerzenieObj = chObj.optJSONObject("rozszerzenie")
 
-                var fundDb = "bio_lekcje.json"
-                val fundLessonIds = mutableListOf<Int>()
-                if (fundamentyObj != null) {
-                    val db = fundamentyObj.optString("database", "").ifEmpty { fundamentyObj.optString("databse", "") }
-                    if (db.isNotEmpty()) fundDb = db
-                    val arr = fundamentyObj.optJSONArray("lekcje")
+                var podstawyDb = "bio_lekcje.json"
+                val podstawyLessonIds = mutableListOf<Int>()
+                if (podstawyObj != null) {
+                    val db = podstawyObj.optString("database", "").ifEmpty { podstawyObj.optString("databse", "") }
+                    if (db.isNotEmpty()) podstawyDb = db
+                    val arr = podstawyObj.optJSONArray("lekcje")
                     if (arr != null) {
                         for (k in 0 until arr.length()) {
-                            fundLessonIds.add(arr.optInt(k))
+                            podstawyLessonIds.add(arr.optInt(k))
                         }
                     }
                 }
 
-                var doskDb = "bio_lekcje.json"
-                val doskLessonIds = mutableListOf<Int>()
-                if (doskonalenieObj != null) {
-                    val db = doskonalenieObj.optString("database", "").ifEmpty { doskonalenieObj.optString("databse", "") }
-                    if (db.isNotEmpty()) doskDb = db
-                    val arr = doskonalenieObj.optJSONArray("lekcje")
+                var rozszerzenieDb = "bio_lekcje.json"
+                val rozszerzenieLessonIds = mutableListOf<Int>()
+                if (rozszerzenieObj != null) {
+                    val db = rozszerzenieObj.optString("database", "").ifEmpty { rozszerzenieObj.optString("databse", "") }
+                    if (db.isNotEmpty()) rozszerzenieDb = db
+                    val arr = rozszerzenieObj.optJSONArray("lekcje")
                     if (arr != null) {
                         for (k in 0 until arr.length()) {
-                            doskLessonIds.add(arr.optInt(k))
+                            rozszerzenieLessonIds.add(arr.optInt(k))
                         }
                     }
                 }
@@ -360,10 +360,10 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                         isFavorite = isFav,
                         resFilename = chResFilename.ifEmpty { null },
                         imageResId = if (chResId != 0) chResId else null,
-                        fundamentyDatabase = fundDb,
-                        fundamentyLessonIds = fundLessonIds,
-                        doskonalenieDatabase = doskDb,
-                        doskonalenieLessonIds = doskLessonIds,
+                        podstawyDatabase = podstawyDb,
+                        podstawyLessonIds = podstawyLessonIds,
+                        rozszerzenieDatabase = rozszerzenieDb,
+                        rozszerzenieLessonIds = rozszerzenieLessonIds,
                         textbookTitle = tbTitle,
                         subject = itemPrzedmiot,
                         classNum = itemKlasa
@@ -710,14 +710,14 @@ fun LearningOptionsScreen(
         ) {
             SelectionCard(
                 title = "Podstawy",
-                isSelected = AppGlobalState.selectedLevel == "Fundamenty",
-                onClick = { AppGlobalState.selectedLevel = "Fundamenty" },
+                isSelected = AppGlobalState.selectedLevel == "Podstawy",
+                onClick = { AppGlobalState.selectedLevel = "Podstawy" },
                 modifier = Modifier.weight(1f)
             )
             SelectionCard(
                 title = "Rozszerzenie",
-                isSelected = AppGlobalState.selectedLevel == "Doskonalenie",
-                onClick = { AppGlobalState.selectedLevel = "Doskonalenie" },
+                isSelected = AppGlobalState.selectedLevel == "Rozszerzenie",
+                onClick = { AppGlobalState.selectedLevel = "Rozszerzenie" },
                 modifier = Modifier.weight(1f)
             )
         }
@@ -786,11 +786,11 @@ fun LearningOptionsScreen(
         Button(
             onClick = {
                 val chapter = AppGlobalState.selectedChapter
-                val isFundamenty = AppGlobalState.selectedLevel.equals("Fundamenty", ignoreCase = true)
-                val dbFilename = if (isFundamenty) {
-                    chapter?.fundamentyDatabase ?: "bio_lekcje.json"
+                val isPodstawy = AppGlobalState.selectedLevel.equals("Podstawy", ignoreCase = true)
+                val dbFilename = if (isPodstawy) {
+                    chapter?.podstawyDatabase ?: "bio_lekcje.json"
                 } else {
-                    chapter?.doskonalenieDatabase ?: "bio_lekcje.json"
+                    chapter?.rozszerzenieDatabase ?: "bio_lekcje.json"
                 }
                 resetChapterProgress(context, dbFilename)
             },
@@ -873,11 +873,11 @@ fun FavoritesScreen(
         for (tb in allTextbooks) {
             for (ch in tb.chapters) {
                 if (ch.isFavorite == 1) {
-                    val db = ch.fundamentyDatabase.ifEmpty { "bio_lekcje.json" }
+                    val db = ch.podstawyDatabase.ifEmpty { "bio_lekcje.json" }
                     val lessons = loadLessons(context, db)
-                    val allowed = if (ch.fundamentyLessonIds.isNotEmpty()) {
+                    val allowed = if (ch.podstawyLessonIds.isNotEmpty()) {
                         val lessonsById = lessons.associateBy { it.id }
-                        ch.fundamentyLessonIds.mapNotNull { id -> lessonsById[id] }
+                        ch.podstawyLessonIds.mapNotNull { id -> lessonsById[id] }
                     } else lessons
                     val prog = calculateChapterProgress(allowed)
                     list.add(FavoriteItemData(tb, ch, prog))

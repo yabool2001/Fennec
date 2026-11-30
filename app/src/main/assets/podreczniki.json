@@ -15,13 +15,13 @@
         "tytul": "Świat zwierząt",
         "ulubiony": 0,
         "res_filename": "bio_ne_6_884_2_2019_1",
-        "fundamenty":
+        "podstawy":
         {
           "database": "bio_lekcje.json",
           "lekcje": [1,2,3,4,5],
           "test": []
         },
-        "doskonalenie":
+        "rozszerzenie":
         {
           "database": "bio_lekcje.json",
           "lekcje": [],
@@ -34,13 +34,13 @@
         "tytul": "Od parzydełkowców do pierścienic",
         "ulubiony": 1,
         "res_filename": "bio_ne_6_884_2_2019_2",
-        "fundamenty":
+        "podstawy":
         {
           "database": "bio_lekcje.json",
           "lekcje": [6,11,33,13,14,15,17,18,19,20,22,23,34,24,26,27,28],
           "test": []
         },
-        "doskonalenie":
+        "rozszerzenie":
         {
           "database": "bio_lekcje.json",
           "lekcje": [32,6,7,8,9,10,11,16,17,21,22,25],
@@ -392,13 +392,13 @@
         "rozdzial": "II",
         "tytul": "Złoty wiek",
         "ulubiony": 0,
-        "fundamenty":
+        "podstawy":
         {
           "database": "his_lekcje.json",
           "lekcje": [1],
           "test": []
         },
-        "doskonalenie":
+        "rozszerzenie":
         {
           "database": "his_lekcje.json",
           "lekcje": [],
