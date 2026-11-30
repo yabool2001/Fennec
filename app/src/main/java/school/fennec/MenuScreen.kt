@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
 
 private const val MAX_WHATSAPP_NUMBERS = 3
@@ -89,18 +90,36 @@ private val supportedCountries = listOf(
     CountryDialOption("Szwajcaria", "CH", "🇨🇭", "+41")
 )
 
+data class WhatsAppNumberEntry(
+    val phone: String,
+    val notificationsEnabled: Boolean = true,
+)
+
 private val countriesByLongestDialCode = supportedCountries.sortedByDescending { it.dialCode.length }
 
-fun loadWhatsAppNumbers(context: Context): List<String> {
+fun loadWhatsAppNumbers(context: Context): List<WhatsAppNumberEntry> {
     val file = File(context.filesDir, WHATSAPP_NUMBERS_FILE)
     if (!file.exists()) return emptyList()
     return try {
         val arr = JSONArray(file.readText())
-        val list = mutableListOf<String>()
+        val list = mutableListOf<WhatsAppNumberEntry>()
+        val seenPhones = mutableSetOf<String>()
         for (i in 0 until arr.length()) {
-            val item = arr.optString(i, "").trim()
-            if (item.isNotEmpty() && !list.contains(item) && list.size < MAX_WHATSAPP_NUMBERS) {
-                list.add(item)
+            val rawItem = arr.opt(i) ?: continue
+            val entry = when (rawItem) {
+                is JSONObject -> {
+                    val phone = rawItem.optString("phone", "").trim()
+                    val enabled = rawItem.optBoolean("notificationsEnabled", true)
+                    if (phone.isNotEmpty()) WhatsAppNumberEntry(phone, enabled) else null
+                }
+                is String -> {
+                    val phone = rawItem.trim()
+                    if (phone.isNotEmpty()) WhatsAppNumberEntry(phone, true) else null
+                }
+                else -> null
+            }
+            if (entry != null && seenPhones.add(entry.phone) && list.size < MAX_WHATSAPP_NUMBERS) {
+                list.add(entry)
             }
         }
         list
@@ -109,10 +128,17 @@ fun loadWhatsAppNumbers(context: Context): List<String> {
     }
 }
 
-fun saveWhatsAppNumbers(context: Context, numbers: List<String>) {
+fun saveWhatsAppNumbers(context: Context, entries: List<WhatsAppNumberEntry>) {
     try {
         val arr = JSONArray()
-        numbers.take(MAX_WHATSAPP_NUMBERS).forEach { arr.put(it) }
+        entries.take(MAX_WHATSAPP_NUMBERS).forEach { entry ->
+            arr.put(
+                JSONObject().apply {
+                    put("phone", entry.phone)
+                    put("notificationsEnabled", entry.notificationsEnabled)
+                }
+            )
+        }
         val file = File(context.filesDir, WHATSAPP_NUMBERS_FILE)
         file.writeText(arr.toString(2))
     } catch (e: Exception) {
@@ -174,7 +200,7 @@ fun MenuScreen(
             cleaned.startsWith("00") -> "+" + cleaned.substring(2)
             selectedCountry != null -> selectedCountry!!.dialCode + cleaned.trimStart('0')
             else -> {
-                feedbackMessage = "Wpisz numer z kodem kraju (np. +48502299130) lub wybierz kraj z listy."
+                feedbackMessage = "Wpisz numer z kodem kraju (np. +48123456789) lub wybierz kraj z listy."
                 isFeedbackError = true
                 return
             }
@@ -189,18 +215,18 @@ fun MenuScreen(
         }
 
         if (!normalized.startsWith("+") || !digitsOnly.all { it.isDigit() } || digitsOnly.length !in 8..15 || localDigitsCount < 5) {
-            feedbackMessage = "Nieprawidłowy format numeru telefonu (np. +48502299130)."
+            feedbackMessage = "Nieprawidłowy format numeru telefonu (np. +48123456789)."
             isFeedbackError = true
             return
         }
 
-        if (savedNumbers.contains(normalized)) {
+        if (savedNumbers.any { it.phone == normalized }) {
             feedbackMessage = "Ten numer jest już na liście dodanych numerów."
             isFeedbackError = true
             return
         }
 
-        val updated = savedNumbers + normalized
+        val updated = savedNumbers + WhatsAppNumberEntry(phone = normalized, notificationsEnabled = true)
         savedNumbers = updated
         saveWhatsAppNumbers(context, updated)
 
@@ -366,8 +392,8 @@ fun MenuScreen(
                         label = { Text("Numer telefonu") },
                         placeholder = {
                             Text(
-                                if (selectedCountry != null) "${selectedCountry!!.dialCode}502299130"
-                                else "+48502299130"
+                                if (selectedCountry != null) "${selectedCountry!!.dialCode}123456789"
+                                else "+48123456789"
                             )
                         },
                         singleLine = true,
@@ -402,7 +428,7 @@ fun MenuScreen(
                     text = if (isLimitReached) {
                         "Osiągnięto limit $MAX_WHATSAPP_NUMBERS numerów. Usuń numer z listy poniżej, aby dodać inny."
                     } else {
-                        "Wpisz cały numer z kodem kraju (np. +48502299130) albo wybierz kraj powyżej."
+                        "Wpisz cały numer z kodem kraju (np. +48123456789) albo wybierz kraj powyżej."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -507,8 +533,8 @@ fun MenuScreen(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        savedNumbers.forEach { number ->
-                            val country = detectCountryByPrefix(number)
+                        savedNumbers.forEach { entry ->
+                            val country = detectCountryByPrefix(entry.phone)
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
@@ -528,7 +554,7 @@ fun MenuScreen(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = formatPhoneForDisplay(number),
+                                            text = formatPhoneForDisplay(entry.phone),
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onSurface
@@ -543,10 +569,53 @@ fun MenuScreen(
                                     }
                                     IconButton(
                                         onClick = {
-                                            val updated = savedNumbers.filterNot { it == number }
+                                            val newEnabled = !entry.notificationsEnabled
+                                            val updated = savedNumbers.map { item ->
+                                                if (item.phone == entry.phone) {
+                                                    item.copy(notificationsEnabled = newEnabled)
+                                                } else {
+                                                    item
+                                                }
+                                            }
                                             savedNumbers = updated
                                             saveWhatsAppNumbers(context, updated)
-                                            feedbackMessage = "Usunięto numer ${formatPhoneForDisplay(number)}"
+                                            feedbackMessage = if (newEnabled) {
+                                                "Włączono raporty dla ${formatPhoneForDisplay(entry.phone)}"
+                                            } else {
+                                                "Wyłączono raporty dla ${formatPhoneForDisplay(entry.phone)}"
+                                            }
+                                            isFeedbackError = false
+                                        },
+                                        modifier = Modifier.size(36.dp)
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(
+                                                id = if (entry.notificationsEnabled) {
+                                                    R.drawable.outline_notifications_24
+                                                } else {
+                                                    R.drawable.outline_notifications_off_24
+                                                }
+                                            ),
+                                            contentDescription = if (entry.notificationsEnabled) {
+                                                "Wyłącz powiadomienia z raportami"
+                                            } else {
+                                                "Włącz powiadomienia z raportami"
+                                            },
+                                            tint = if (entry.notificationsEnabled) {
+                                                Color(0xFF1E9E50)
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurfaceVariant
+                                            },
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(16.dp))
+                                    IconButton(
+                                        onClick = {
+                                            val updated = savedNumbers.filterNot { it.phone == entry.phone }
+                                            savedNumbers = updated
+                                            saveWhatsAppNumbers(context, updated)
+                                            feedbackMessage = "Usunięto numer ${formatPhoneForDisplay(entry.phone)}"
                                             isFeedbackError = false
                                         },
                                         modifier = Modifier.size(36.dp)

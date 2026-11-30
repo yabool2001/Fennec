@@ -105,6 +105,16 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus && !isChangingConfigurations) {
+            AppGlobalState.isWindowFocused = false
+            SessionStatsTracker.endSession(this)
+        } else if (hasFocus) {
+            AppGlobalState.isWindowFocused = true
+        }
+    }
 }
 
 object AppGlobalState {
@@ -115,6 +125,7 @@ object AppGlobalState {
     var selectedChapter: Chapter? by mutableStateOf(null)
     var selectedLevel: String by mutableStateOf("Podstawy")
     var selectedMode: String by mutableStateOf("Nauka")
+    var isWindowFocused: Boolean by mutableStateOf(true)
 }
 
 enum class AppState {
@@ -200,12 +211,14 @@ data class Chapter(
     val podstawyLessonIds: List<Int> = emptyList(),
     val rozszerzenieDatabase: String = "bio_lekcje.json",
     val rozszerzenieLessonIds: List<Int> = emptyList(),
+    val textbookId: Int = 0,
     val textbookTitle: String = "",
     val subject: String = "",
     val classNum: Int = 6
 )
 
 data class Textbook(
+    val id: Int = 0,
     val publisher: String,
     val title: String,
     val classNum: Int,
@@ -295,6 +308,7 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
 
     for (i in 0 until jsonArray.length()) {
         val obj = jsonArray.optJSONObject(i) ?: continue
+        val textbookId = obj.optInt("id", i + 1)
         val itemKlasa = obj.optInt("klasa", -1)
         val itemPrzedmiot = obj.optString("przedmiot", "")
         val tbTitle = obj.optString("tytul", "")
@@ -313,7 +327,7 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
             for (j in 0 until chaptersArray.length()) {
                 val chObj = chaptersArray.optJSONObject(j) ?: continue
                 val chId = chObj.optInt("id", j + 1)
-                val chNum = chObj.optString("rozdzial", chId.toString())
+                val chNum = chObj.optString("nr", chId.toString())
                 val chTitle = chObj.optString("tytul", "")
                 val isFav = savedFavorites[Pair(tbTitle, chId)] ?: chObj.optInt("ulubiony", 0)
                 val chResFilename = chObj.optString("res_filename", "")
@@ -364,6 +378,7 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                         podstawyLessonIds = podstawyLessonIds,
                         rozszerzenieDatabase = rozszerzenieDb,
                         rozszerzenieLessonIds = rozszerzenieLessonIds,
+                        textbookId = textbookId,
                         textbookTitle = tbTitle,
                         subject = itemPrzedmiot,
                         classNum = itemKlasa
@@ -374,6 +389,7 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
 
         result.add(
             Textbook(
+                id = textbookId,
                 publisher = publisher,
                 title = tbTitle,
                 classNum = itemKlasa,

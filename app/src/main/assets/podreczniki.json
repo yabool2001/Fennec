@@ -11,7 +11,7 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Świat zwierząt",
         "ulubiony": 0,
         "res_filename": "bio_ne_6_884_2_2019_1",
@@ -30,7 +30,7 @@
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Od parzydełkowców do pierścienic",
         "ulubiony": 1,
         "res_filename": "bio_ne_6_884_2_2019_2",
@@ -49,19 +49,19 @@
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Stawonogi i mięczaki",
         "res_filename": "bio_ne_6_884_2_2019_3"
       },
       {
         "id": 4,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Kręgowce zmiennocieplne",
         "res_filename": "bio_ne_6_884_2_2019_4"
       },
       {
         "id": 5,
-        "rozdzial": "V",
+        "nr": "V",
         "tytul": "Kręgowce stałocieplne",
         "res_filename": "bio_ne_6_884_2_2019_5"
       }
@@ -78,31 +78,31 @@
       {
         "id": 1,
         "ulubiony": 0,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Królestwo zwierząt"
       },
       {
         "id": 2,
         "ulubiony": 0,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Zwierzeta bezkręgowe: płazińce, nicienie, pierścienice"
       },
       {
         "id": 3,
         "ulubiony": 0,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Zwierzęta bezkręgowe: stawonogi i mięczaki"
       },
       {
         "id": 4,
         "ulubiony": 0,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Zwierzęta kręgowe: ryby, płazy, gady"
       },
       {
         "id": 5,
         "ulubiony": 0,
-        "rozdzial": "V",
+        "nr": "V",
         "tytul": "Zwierzęta kręgowe: ptaki i ssaki"
       }
     ]
@@ -117,31 +117,31 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Poznajemy świat zwierząt",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Bezkręgowce, część 1",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Bezkręgowce, część 2",
         "ulubiony": 0
       },
       {
         "id": 4,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Kręgowce, część 1",
         "ulubiony": 0
       },
       {
         "id": 5,
-        "rozdzial": "V",
+        "nr": "V",
         "tytul": "Kręgowce, część 2",
         "ulubiony": 0
       }
@@ -157,25 +157,25 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "1",
+        "nr": "1",
         "tytul": "Bezkręgowce. Od parzydełkowców do pierścienic",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "2",
+        "nr": "2",
         "tytul": "Bezkręgowce. Stawonogi i mięczaki",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "3",
+        "nr": "3",
         "tytul": "Kręgowce",
         "ulubiony": 0
       },
       {
         "id": 4,
-        "rozdzial": "4",
+        "nr": "4",
         "tytul": "Zwierzęta wokół nas",
         "ulubiony": 0
       }
@@ -191,25 +191,25 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Współrzędne geograficzne",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Ruchy Ziemi",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Środowisko przyrodnicze Europy",
         "ulubiony": 0
       },
       {
         "id": 4,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Gospodarka Europy",
         "ulubiony": 0
       }
@@ -225,31 +225,31 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Organizm człowieka. Skóra",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Aparat ruchu",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Układ pokarmowy",
         "ulubiony": 0
       },
       {
         "id": 4,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Układ krążenia",
         "ulubiony": 0
       },
       {
         "id": 5,
-        "rozdzial": "V",
+        "nr": "V",
         "tytul": "Układ oddechowy",
         "ulubiony": 0
       }
@@ -265,19 +265,19 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Ciało człowieka jako całość",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Ruch i ochrona ciała",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Odżywianie i oddychanie",
         "ulubiony": 0
       }
@@ -293,19 +293,19 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Geografia Polski",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Rzeźba terenu i skały",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Klimat i wody Polski",
         "ulubiony": 0
       }
@@ -321,25 +321,25 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Genetyka",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Ewolucja życia",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Ekologia",
         "ulubiony": 0
       },
       {
         "id": 4,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Ochrona środowiska",
         "ulubiony": 0
       }
@@ -355,19 +355,19 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Azja",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Ameryka Północna i Południowa",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Afryka i Australia",
         "ulubiony": 0
       }
@@ -383,13 +383,13 @@
     "rozdzial": [
       {
         "id": 1,
-        "rozdzial": "I",
+        "nr": "I",
         "tytul": "Początki epoki nowożytnej",
         "ulubiony": 0
       },
       {
         "id": 2,
-        "rozdzial": "II",
+        "nr": "II",
         "tytul": "Złoty wiek",
         "ulubiony": 0,
         "podstawy":
@@ -407,25 +407,25 @@
       },
       {
         "id": 3,
-        "rozdzial": "III",
+        "nr": "III",
         "tytul": "Rzeczpospolita w XVII wieku",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "IV",
+        "nr": "IV",
         "tytul": "Europa i Ameryka w XVII i XVIII wieku",
         "ulubiony": 0
       },
       {
         "id": 3,
-        "rozdzial": "V",
+        "nr": "V",
         "tytul": "Ostatnie stulecie I Rzeczypospolitej",
         "ulubiony": 0
       },
       {
         "id": 6,
-        "rozdzial": "VI",
+        "nr": "VI",
         "tytul": "Okres nepoleoński",
         "ulubiony": 0
       }

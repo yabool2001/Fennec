@@ -54,6 +54,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -985,6 +988,93 @@ fun LabellingGameScreen(
 
     val chapterProgress = remember(allLessons, guessedItems, maxStatusValue) {
         calculateChapterProgress(allLessons, maxStatusValue)
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val activity = remember(context) { context.findActivity() }
+    val selectedTextbook = AppGlobalState.selectedTextbook
+    val selectedMode = AppGlobalState.selectedMode
+    val sessionKey = remember(
+        selectedTextbook?.id,
+        selectedTextbook?.subject,
+        selectedTextbook?.classNum,
+        selectedChapter?.id,
+        selectedChapter?.textbookId,
+        selectedChapter?.chapterNum,
+        selectedChapter?.title,
+        selectedChapter?.subject,
+        selectedChapter?.classNum,
+        selectedLevel,
+        selectedMode,
+    ) {
+        selectedChapter?.let { chapter ->
+            SessionKey(
+                podrecznikId = selectedTextbook?.id?.takeIf { it > 0 } ?: chapter.textbookId,
+                przedmiot = chapter.subject.ifEmpty {
+                    selectedTextbook?.subject ?: AppGlobalState.selectedSubject
+                },
+                klasa = selectedTextbook?.classNum ?: chapter.classNum,
+                rozdzial = formatChapterName(chapter),
+                poziom = normalizeSessionLevel(selectedLevel),
+                tryb = normalizeSessionMode(selectedMode),
+            )
+        }
+    }
+
+    SideEffect {
+        if (sessionKey != null) {
+            SessionStatsTracker.updateProgressProvider(sessionKey) {
+                calculateChapterProgress(allLessons, maxStatusValue)
+            }
+        }
+    }
+
+    var isLifecycleResumed by remember(lifecycleOwner) {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> {
+                    isLifecycleResumed = true
+                }
+                Lifecycle.Event.ON_PAUSE -> {
+                    isLifecycleResumed = false
+                    if (activity?.isChangingConfigurations != true) {
+                        SessionStatsTracker.endSession(context)
+                    }
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    val isWindowFocused = AppGlobalState.isWindowFocused
+    val isSessionActive = isLifecycleResumed && isWindowFocused
+
+    LaunchedEffect(sessionKey, isSessionActive) {
+        if (isSessionActive && sessionKey != null) {
+            SessionStatsTracker.startOrContinueSession(
+                context = context,
+                key = sessionKey,
+                progressProvider = { calculateChapterProgress(allLessons, maxStatusValue) },
+            )
+        } else if (activity?.isChangingConfigurations != true) {
+            SessionStatsTracker.endSession(context)
+        }
+    }
+
+    DisposableEffect(sessionKey) {
+        onDispose {
+            if (activity?.isChangingConfigurations != true) {
+                SessionStatsTracker.endSession(context)
+            }
+        }
     }
 
     val infiniteTransition = rememberInfiniteTransition(label = "pulse")

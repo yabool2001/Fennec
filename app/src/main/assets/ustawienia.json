@@ -59,6 +59,9 @@
   "colors": {
     "current_lesson_tile_border": "#38b000"
   },
+  "stats": {
+    "min_session_dur_ths": 10
+  },
   "iso3166-1-A-2": "PL",
   "distinction_time": 10,
   "CQPA_input_text_message": "Dotknij pytania na które chcesz odpowiedzieć.",
