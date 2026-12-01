@@ -4,14 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.SystemClock
-import org.json.JSONArray
+import android.util.Log
 import org.json.JSONObject
-import java.io.File
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import kotlin.math.ceil
 
-private const val STATS_FILE_NAME = "statystyki.json"
 private const val SETTINGS_FILE_NAME = "ustawienia.json"
 private const val DEFAULT_MIN_SESSION_DURATION_SECONDS = 10
 
@@ -28,7 +26,8 @@ data class SessionKey(
 )
 
 data class SessionStatEntry(
-    val sesjaId: Int,
+    val sessionId: Long,
+    val userNickname: String,
     val time: String,
     val podrecznikId: Int,
     val przedmiot: String,
@@ -39,16 +38,22 @@ data class SessionStatEntry(
     val czas: Int,
     val progres: Int,
     val zmiana: Int,
-)
-
-data class ChapterStatsSummary(
-    val key: SessionKey,
-    val sessionCount: Int,
-    val totalMinutes: Int,
-    val latestProgress: Int,
-    val totalProgressDelta: Int,
-    val sessions: List<SessionStatEntry>,
-)
+) {
+    fun toJsonObject(): JSONObject = JSONObject().apply {
+        put("session_id", sessionId)
+        put("UserNickname", userNickname)
+        put("time", time)
+        put("podrecznik_id", podrecznikId)
+        put("przedmiot", przedmiot)
+        put("klasa", klasa)
+        put("rozdzial", rozdzial)
+        put("poziom", poziom)
+        put("tryb", tryb)
+        put("czas", czas)
+        put("progres", progres)
+        put("zmiana", zmiana)
+    }
+}
 
 fun formatChapterName(chapter: Chapter): String {
     val nr = chapter.chapterNum.ifEmpty { chapter.id.toString() }.trim()
@@ -82,8 +87,6 @@ fun Context.findActivity(): Activity? {
 }
 
 object SessionStatsRepository {
-    private val fileLock = Any()
-
     fun loadMinSessionDurationSeconds(context: Context): Int {
         return try {
             val jsonString = context.assets.open(SETTINGS_FILE_NAME)
@@ -100,166 +103,11 @@ object SessionStatsRepository {
             DEFAULT_MIN_SESSION_DURATION_SECONDS
         }
     }
-
-    fun loadAllSessions(context: Context): List<SessionStatEntry> {
-        synchronized(fileLock) {
-            val file = File(context.filesDir, STATS_FILE_NAME)
-            if (!file.exists()) return emptyList()
-            return try {
-                val array = JSONArray(file.readText())
-                val result = mutableListOf<SessionStatEntry>()
-                for (i in 0 until array.length()) {
-                    val obj = array.optJSONObject(i) ?: continue
-                    result.add(
-                        SessionStatEntry(
-                            sesjaId = obj.optInt("sesja_id", i + 1),
-                            time = obj.optString("time", ""),
-                            podrecznikId = obj.optInt("podrecznik_id", 0),
-                            przedmiot = obj.optString("przedmiot", ""),
-                            klasa = obj.optInt("klasa", 0),
-                            rozdzial = obj.optString("rozdzial", ""),
-                            poziom = obj.optString("poziom", "podstawy"),
-                            tryb = obj.optString("tryb", "nauka"),
-                            czas = obj.optInt("czas", 0),
-                            progres = obj.optInt("progres", 0),
-                            zmiana = obj.optInt("zmiana", 0),
-                        )
-                    )
-                }
-                result
-            } catch (_: Exception) {
-                emptyList()
-            }
-        }
-    }
-
-    fun appendSession(
-        context: Context,
-        key: SessionKey,
-        startTimeFormatted: String,
-        durationMinutes: Int,
-        endProgress: Int,
-        progressDelta: Int,
-    ): SessionStatEntry? {
-        synchronized(fileLock) {
-            val file = File(context.filesDir, STATS_FILE_NAME)
-            val jsonArray = if (file.exists()) {
-                try {
-                    JSONArray(file.readText())
-                } catch (_: Exception) {
-                    JSONArray()
-                }
-            } else {
-                JSONArray()
-            }
-
-            var maxSessionId = 0
-            for (i in 0 until jsonArray.length()) {
-                val existingId = jsonArray.optJSONObject(i)?.optInt("sesja_id", 0) ?: 0
-                if (existingId > maxSessionId) {
-                    maxSessionId = existingId
-                }
-            }
-            val nextSessionId = maxSessionId + 1
-
-            val entry = SessionStatEntry(
-                sesjaId = nextSessionId,
-                time = startTimeFormatted,
-                podrecznikId = key.podrecznikId,
-                przedmiot = key.przedmiot,
-                klasa = key.klasa,
-                rozdzial = key.rozdzial,
-                poziom = key.poziom,
-                tryb = key.tryb,
-                czas = durationMinutes,
-                progres = endProgress,
-                zmiana = progressDelta,
-            )
-
-            val jsonObj = JSONObject().apply {
-                put("sesja_id", entry.sesjaId)
-                put("time", entry.time)
-                put("podrecznik_id", entry.podrecznikId)
-                put("przedmiot", entry.przedmiot)
-                put("klasa", entry.klasa)
-                put("rozdzial", entry.rozdzial)
-                put("poziom", entry.poziom)
-                put("tryb", entry.tryb)
-                put("czas", entry.czas)
-                put("progres", entry.progres)
-                put("zmiana", entry.zmiana)
-            }
-            jsonArray.put(jsonObj)
-
-            return try {
-                val formattedJson = jsonArray.toString(2)
-                val tempFile = File(context.filesDir, "$STATS_FILE_NAME.tmp")
-                tempFile.writeText(formattedJson)
-                if (!tempFile.renameTo(file)) {
-                    file.writeText(formattedJson)
-                    tempFile.delete()
-                }
-                entry
-            } catch (e: Exception) {
-                e.printStackTrace()
-                null
-            }
-        }
-    }
-
-    fun summarizeByChapter(sessions: List<SessionStatEntry>): List<ChapterStatsSummary> {
-        return sessions
-            .groupBy { entry ->
-                SessionKey(
-                    podrecznikId = entry.podrecznikId,
-                    przedmiot = entry.przedmiot,
-                    klasa = entry.klasa,
-                    rozdzial = entry.rozdzial,
-                    poziom = entry.poziom,
-                    tryb = entry.tryb,
-                )
-            }
-            .map { (key, groupSessions) ->
-                val sorted = groupSessions.sortedBy { it.sesjaId }
-                ChapterStatsSummary(
-                    key = key,
-                    sessionCount = sorted.size,
-                    totalMinutes = sorted.sumOf { it.czas },
-                    latestProgress = sorted.lastOrNull()?.progres ?: 0,
-                    totalProgressDelta = sorted.sumOf { it.zmiana },
-                    sessions = sorted,
-                )
-            }
-    }
-
-    fun formatWhatsAppReport(sessions: List<SessionStatEntry>): String {
-        val summaries = summarizeByChapter(sessions)
-        if (summaries.isEmpty()) {
-            return "Fenek — brak zapisanych sesji nauki."
-        }
-        return buildString {
-            appendLine("Fenek — raport nauki:")
-            for (summary in summaries) {
-                val k = summary.key
-                appendLine()
-                appendLine("${k.przedmiot} (klasa ${k.klasa}) — ${k.rozdzial}")
-                appendLine("Poziom: ${k.poziom} | Tryb: ${k.tryb}")
-                appendLine(
-                    "Sesje: ${summary.sessionCount} | Łączny czas: ${summary.totalMinutes} min | Progres: ${summary.latestProgress}%"
-                )
-                for (session in summary.sessions) {
-                    val deltaSign = if (session.zmiana >= 0) "+" else ""
-                    appendLine(
-                        "  • ${session.time}: ${session.czas} min (progres: ${session.progres}%, zmiana: $deltaSign${session.zmiana}%)"
-                    )
-                }
-            }
-        }.trimEnd()
-    }
 }
 
 object SessionStatsTracker {
     private data class ActiveSession(
+        val sessionId: Long,
         val key: SessionKey,
         val startElapsedMs: Long,
         val startTimeFormatted: String,
@@ -287,6 +135,7 @@ object SessionStatsTracker {
 
         val initialProgress = progressProvider()
         activeSession = ActiveSession(
+            sessionId = System.currentTimeMillis(),
             key = key,
             startElapsedMs = SystemClock.elapsedRealtime(),
             startTimeFormatted = LocalDateTime.now().format(SESSION_TIME_FORMATTER),
@@ -319,17 +168,35 @@ object SessionStatsTracker {
     ): SessionStatEntry? {
         val elapsedMs = SystemClock.elapsedRealtime() - session.startElapsedMs
         val minDurationSeconds = SessionStatsRepository.loadMinSessionDurationSeconds(appContext)
-        val durationMinutes = calculateRoundedUpMinutes(elapsedMs, minDurationSeconds) ?: return null
+        val durationMinutes = calculateRoundedUpMinutes(elapsedMs, minDurationSeconds)
+        if (durationMinutes == null) {
+            Log.d(
+                REPORT_SYNC_TAG,
+                "Sesja session_id=${session.sessionId} krótsza niż próg ${minDurationSeconds}s (${elapsedMs / 1000}s) — pomijam wysyłkę."
+            )
+            return null
+        }
+
         val endProgress = session.progressProvider()
         val progressDelta = endProgress - session.startProgress
+        val userNickname = loadUserNickname(appContext)
 
-        return SessionStatsRepository.appendSession(
-            context = appContext,
-            key = session.key,
-            startTimeFormatted = session.startTimeFormatted,
-            durationMinutes = durationMinutes,
-            endProgress = endProgress,
-            progressDelta = progressDelta,
+        val entry = SessionStatEntry(
+            sessionId = session.sessionId,
+            userNickname = userNickname,
+            time = session.startTimeFormatted,
+            podrecznikId = session.key.podrecznikId,
+            przedmiot = session.key.przedmiot,
+            klasa = session.key.klasa,
+            rozdzial = session.key.rozdzial,
+            poziom = session.key.poziom,
+            tryb = session.key.tryb,
+            czas = durationMinutes,
+            progres = endProgress,
+            zmiana = progressDelta,
         )
+
+        SessionReportScheduler.enqueueReport(appContext, entry)
+        return entry
     }
 }

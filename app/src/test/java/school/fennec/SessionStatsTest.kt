@@ -1,8 +1,8 @@
 package school.fennec
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SessionStatsTest {
@@ -38,60 +38,23 @@ class SessionStatsTest {
     }
 
     @Test
-    fun summarizeByChapter_groupsByChapterLevelAndMode() {
-        val sessions = listOf(
-            SessionStatEntry(
-                sesjaId = 1,
-                time = "2026-11-30 20:00",
-                podrecznikId = 1,
-                przedmiot = "Biologia",
-                klasa = 6,
-                rozdzial = "I. Świat zwierząt",
-                poziom = "podstawy",
-                tryb = "nauka",
-                czas = 5,
-                progres = 30,
-                zmiana = 30,
-            ),
-            SessionStatEntry(
-                sesjaId = 2,
-                time = "2026-11-30 20:30",
-                podrecznikId = 1,
-                przedmiot = "Biologia",
-                klasa = 6,
-                rozdzial = "I. Świat zwierząt",
-                poziom = "podstawy",
-                tryb = "nauka",
-                czas = 4,
-                progres = 55,
-                zmiana = 25,
-            ),
-            SessionStatEntry(
-                sesjaId = 3,
-                time = "2026-11-30 20:45",
-                podrecznikId = 1,
-                przedmiot = "Biologia",
-                klasa = 6,
-                rozdzial = "I. Świat zwierząt",
-                poziom = "rozszerzenie",
-                tryb = "test",
-                czas = 2,
-                progres = 10,
-                zmiana = 10,
-            ),
-        )
+    fun validateApiKey_requiresExactly25NonWhitespaceChars() {
+        assertNotNull(validateApiKey(""))
+        assertNotNull(validateApiKey("123456789012345678901234")) // 24 chars
+        assertNotNull(validateApiKey("12345678901234567890123456")) // 26 chars
+        assertNotNull(validateApiKey("12345 7890123456789012345")) // contains space
+        assertNull(validateApiKey("AbC123!@#\$%^&*()_-+=12345")) // 25 chars with specials
+        assertEquals("*************************", maskApiKey(API_KEY_REQUIRED_LENGTH))
+    }
 
-        val summaries = SessionStatsRepository.summarizeByChapter(sessions)
-        assertEquals(2, summaries.size)
-
-        val podstawyNauka = summaries.first { it.key.poziom == "podstawy" && it.key.tryb == "nauka" }
-        assertEquals(2, podstawyNauka.sessionCount)
-        assertEquals(9, podstawyNauka.totalMinutes)
-        assertEquals(55, podstawyNauka.latestProgress)
-        assertEquals(55, podstawyNauka.totalProgressDelta)
-
-        val report = SessionStatsRepository.formatWhatsAppReport(sessions)
-        assertTrue(report.contains("I. Świat zwierząt"))
-        assertTrue(report.contains("Sesje: 2 | Łączny czas: 9 min"))
+    @Test
+    fun classifyHttpStatusCode_handlesSuccessPermanentAndTemporary() {
+        assertEquals(ReportHttpOutcome.SUCCESS, classifyHttpStatusCode(200))
+        assertEquals(ReportHttpOutcome.SUCCESS, classifyHttpStatusCode(201))
+        assertEquals(ReportHttpOutcome.PERMANENT_ERROR, classifyHttpStatusCode(400))
+        assertEquals(ReportHttpOutcome.PERMANENT_ERROR, classifyHttpStatusCode(401))
+        assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(500))
+        assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(502))
+        assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(503))
     }
 }

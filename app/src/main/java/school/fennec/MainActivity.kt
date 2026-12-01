@@ -445,7 +445,7 @@ fun MainSetupScreen(
             )
             androidx.compose.material3.FilledTonalIconButton(
                 onClick = onMenuClicked,
-                modifier = Modifier.align(Alignment.CenterEnd)
+                modifier = Modifier.align(Alignment.CenterStart)
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.outline_menu_24),
