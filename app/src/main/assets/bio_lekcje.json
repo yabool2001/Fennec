@@ -870,7 +870,7 @@
         "hint1": "czł . . .",
         "hint2": "czł . ny",
         "answer": "człony",
-        "accepted_answers": ["człony","człon"],
+        "accepted_answers": ["człony"],
         "status": 0,
         "label_x": 440,
         "label_y": 50,
