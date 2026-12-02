@@ -65,7 +65,7 @@
         "label_border_width": 0,
         "text_size": 14,
         "label_alpha": 1,
-        "picture_src": "his_000001",
+        "picture_src": "his_000001_1",
         "picture_alpha": 1
       },
       {
@@ -100,7 +100,9 @@
         "label_background_color": "transparent",
         "label_border_width": 0,
         "text_size": 14,
-        "label_alpha": 1
+        "label_alpha": 1,
+        "picture_src": "his_000001_2",
+        "picture_alpha": 1
       },
       {
         "id": 4,
