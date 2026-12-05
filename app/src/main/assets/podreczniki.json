@@ -395,7 +395,7 @@
         "podstawy":
         {
           "database": "his_lekcje.json",
-          "lekcje": [1,2],
+          "lekcje": [1,2,3],
           "test": []
         },
         "rozszerzenie":
