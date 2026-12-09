@@ -1697,7 +1697,7 @@
         "hint1": "Niektóre gatunki pierścienic żyją  w wilgotnych środowiskach [ląd . . . . .] np. glebie i ściółce.",
         "hint2": "Niektóre gatunki pierścienic żyją  w wilgotnych środowiskach [lądow . ch] np. glebie i ściółce.",
         "answer": "lądowych",
-        "accepted_answers": ["lądowych","lądzie","lądy"],
+        "accepted_answers": ["lądowych","lądowym","lądzie","lądy"],
         "status": 0,
         "label_x": 424,
         "label_y": 200,

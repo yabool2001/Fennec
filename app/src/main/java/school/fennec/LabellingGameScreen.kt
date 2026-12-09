@@ -70,7 +70,6 @@ data class QuestionData(
     val acceptedAnswers: List<String>,
     val empty: String,
     val hint1: String,
-    val hint2: String,
     var status: Int = 0,
     val pictureSrc: String,
     val pictureAlpha: Float,
@@ -557,7 +556,6 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
 
                 val emptyStr = qObj.optString("empty", "???")
                 val hint1Str = qObj.optString("hint1", emptyStr)
-                val hint2Str = qObj.optString("hint2", hint1Str)
                 val statusVal = savedStatuses[Pair(id, qId)] ?: qObj.optInt("status", 0)
 
                 val pictureSrc = qObj.optString("picture_src", "")
@@ -615,7 +613,6 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
                         acceptedAnswers = acceptedAnswersList,
                         empty = emptyStr,
                         hint1 = hint1Str,
-                        hint2 = hint2Str,
                         status = statusVal,
                         pictureSrc = pictureSrc,
                         pictureAlpha = pictureAlpha,
@@ -977,7 +974,7 @@ fun LabellingGameScreen(
     var lastGuessedItem by remember(currentLesson) { mutableStateOf<Int?>(null) }
     var pulseTrigger by remember(currentLesson) { mutableIntStateOf(0) }
     var inputText by rememberSaveable(currentLesson?.id) { mutableStateOf("") }
-    var hintLevel by rememberSaveable(currentLesson?.id) { mutableIntStateOf(0) } // 0: empty, 1: hint1, 2: hint2
+    var hintLevel by rememberSaveable(currentLesson?.id) { mutableIntStateOf(0) } // 0: empty, 1: hint1, 2: text
 
     LaunchedEffect(lastGuessedItem, pulseTrigger) {
         if (lastGuessedItem != null && distinctionTimeSeconds > 0) {
@@ -1470,7 +1467,7 @@ fun LabellingGameScreen(
                         when (hintLevel) {
                             0 -> question.empty
                             1 -> question.hint1
-                            else -> question.hint2
+                            else -> resolvedFullText
                         }
                     }
 
@@ -1530,7 +1527,7 @@ fun LabellingGameScreen(
                             contentAlignment = parseBoxAlignment(question.textAlignment)
                         ) {
                             if (labelWidthDp == null && question.textAlignment.equals("right", ignoreCase = true)) {
-                                listOf(question.empty, question.hint1, question.hint2, resolvedFullText)
+                                listOf(question.empty, question.hint1, resolvedFullText)
                                     .distinct()
                                     .forEach { refText ->
                                         Text(
