@@ -2320,7 +2320,7 @@
         "audio": "Jak nazywa się najpopularniejsza pierścienica żyjąca w środowisku lądowym?",
         "empty": "[. . . . . . . . . .] ziemna jest najpopularniejszą pierścienicą lądową.",
         "hint1": "[Dżdż . . . . . .] ziemna jest najpopularniejszą pierścienicą lądową.",
-        "accepted_answers": ["dżdżownica","Dżdżownice"],
+        "accepted_answers": ["dżdżownica","dżdżownice"],
         "status": 0,
         "label_x": 390,
         "label_y": 250,
