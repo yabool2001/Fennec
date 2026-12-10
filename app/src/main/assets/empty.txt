@@ -35,8 +35,6 @@ Przykład w id=14
         "text": "Żywiciel\npośredni",
         "empty": "[. . . . . . . .\n. . . . . . . .]",
         "hint1": "[Żywi . . . .\npośr . . . .]",
-        "hint2": "[Żywic . el\npośre . ni]",
-        "answer": "żywiciel pośredni",
         "accepted_answers": ["żywiciel pośredni"],
         "status": 0,
         "label_x": [0,310],

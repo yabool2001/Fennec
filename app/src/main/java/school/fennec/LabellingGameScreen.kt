@@ -66,7 +66,6 @@ import java.util.Locale
 data class QuestionData(
     val id: Int,
     val fullName: String,
-    val answer: String,
     val acceptedAnswers: List<String>,
     val empty: String,
     val hint1: String,
@@ -540,8 +539,7 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
                 val qObj = questionsArray.optJSONObject(j) ?: continue
                 val qId = qObj.optInt("id", j + 1)
                 val fullName = qObj.optString("text", "").ifEmpty { qObj.optString("full_name", "") }
-                val answer = qObj.optString("answer", fullName)
-                
+
                 val acceptedAnswersList = mutableListOf<String>()
                 val acceptedArray = qObj.optJSONArray("accepted_answers")
                 if (acceptedArray != null) {
@@ -549,9 +547,6 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
                         val word = acceptedArray.optString(k, "")
                         if (word.isNotEmpty()) acceptedAnswersList.add(word)
                     }
-                }
-                if (acceptedAnswersList.isEmpty() && answer.isNotEmpty()) {
-                    acceptedAnswersList.add(answer)
                 }
 
                 val emptyStr = qObj.optString("empty", "???")
@@ -609,7 +604,6 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
                     QuestionData(
                         id = qId,
                         fullName = fullName,
-                        answer = answer,
                         acceptedAnswers = acceptedAnswersList,
                         empty = emptyStr,
                         hint1 = hint1Str,
@@ -1460,14 +1454,13 @@ fun LabellingGameScreen(
                     val qFontSize = with(density) { (question.textSizeSp.dp * canvasScale).toSp() }
                     val qLineHeight = with(density) { ((question.textSizeSp * 1.15f).dp * canvasScale).toSp() }
 
-                    val resolvedFullText = if (question.fullName.isNotEmpty()) question.fullName else question.answer
                     val labelText = if (isGuessed) {
-                        resolvedFullText
+                        question.fullName
                     } else {
                         when (hintLevel) {
                             0 -> question.empty
                             1 -> question.hint1
-                            else -> resolvedFullText
+                            else -> question.fullName
                         }
                     }
 
@@ -1527,7 +1520,7 @@ fun LabellingGameScreen(
                             contentAlignment = parseBoxAlignment(question.textAlignment)
                         ) {
                             if (labelWidthDp == null && question.textAlignment.equals("right", ignoreCase = true)) {
-                                listOf(question.empty, question.hint1, resolvedFullText)
+                                listOf(question.empty, question.hint1, question.fullName)
                                     .distinct()
                                     .forEach { refText ->
                                         Text(

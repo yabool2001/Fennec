@@ -22,7 +22,6 @@
 | :--- | :--- | :--- | :--- |
 | empty | String | "???" | Tekst wyświetlany na etykiecie przed użyciem podpowiedzi (poziom 0, np. "..... ......."). |
 | hint1 | String | wartość z empty | Tekst wyświetlany po kliknięciu 1. podpowiedzi (poziom 1, np. "cia.."). |
-| hint2 | String | wartość z hint1 | Tekst wyświetlany po kliknięciu 2. podpowiedzi (poziom 2, np. "cia.. kom..ki"). |
 | answer | String | wartość z text | Główna poprawna odpowiedź (używana domyślnie, gdy brak accepted_answers lub gdy text jest pusty). |
 | accepted_answers | Tablica String | [answer] | Lista akceptowanych odpowiedzi wpisanych przez gracza (np. ["ciało", "ciało komórki"]). Wielkość liter nie ma znaczenia. |
 | status | Int | 0 | Stan opanowania pytania. Dopuszczalne wartości: 0 do 5 (0 – nierozwiązane, 1–3 – w trakcie nauki, 5 – opanowane). |
