@@ -36,7 +36,7 @@
     "id": 2,
     "title": "5. Czasy zygmuntowskie",
     "task": "",
-    "audio": "Za panowania Zygmunta I Starego do 1506 do 1548 państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Zygmunt II August (1548–1572), syn Zygmunta I Starego, doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+    "audio": "",
     "working_area_background_color": "#FFFFFF",
     "canvas_width": 620,
     "canvas_height": 300,
@@ -45,11 +45,23 @@
         "id": 1,
         "text": "5. Czasy zygmuntowskie",
         "label_x": 0,
-        "label_y": 100,
+        "label_y": 50,
         "label_width": 620,
         "label_border_width": 0,
         "text_size": 24,
         "text_underline": 1,
+        "label_alpha": 1
+      },
+      {
+        "id": 1,
+        "text": "Okres panowania królów:\n‣ Zygmunta I Starego\n‣ Zygmunta II Augusta",
+        "label_x": 100,
+        "label_y": 100,
+        "label_width": 620,
+        "label_border_width": 0,
+        "text_size": 18,
+        "text_alignment": "left",
+        "text_underline": 0,
         "label_alpha": 1
       }
     ]
@@ -57,14 +69,13 @@
   {
     "id": 3,
     "title": "Okres złotego wieku Polski i Litwy",
-    "task": "Uzupełnij daty i nazwy okresu",
     "working_area_background_color": "#FFFFFF",
     "canvas_width": 600,
     "canvas_height": 350,
     "descriptions": [
       {
         "id": 1,
-        "text": "Złoty wiek Polski i Litwy przypada na:",
+        "text": "Złoty wiek Polski i Litwy obejmuje:",
         "label_x": 10,
         "label_y": 1,
         "label_width": 590,
@@ -172,8 +183,8 @@
   },
   {
     "id": 4,
-    "title": "Okres Zygmunta I Starego",
-    "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Na dwóch kolejnych slajdach uzupełnij informacje o najważniejszych wydarzeniach z okresu rządów króla Zygmunta I Starego.",
+    "title": "",
+    "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
     "working_area_background_color": "#FFFFFF",
     "canvas_width": 620,
     "canvas_height": 400,
@@ -181,7 +192,7 @@
       {
         "id": 1,
         "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
-        "audio": "Król Zygmunt I Stary dbał o bezpieceństwo Polski co umożliwiało rozwój i wzrost dobrobytu. Wzrastał eksport zboża, rozwojała się kultura oraz była zapewniona toleracja religijna. To nie wszystkie dokonania, na drugim slajdzie będzie kontynuacja",
+        "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
         "status": 0,
         "label_x": 0,
         "label_y": 0,
@@ -391,7 +402,7 @@
     "descriptions": [
       {
         "id": 1,
-        "text": "Bezpieczeństwo zapewnione Polsce przez króla Zygmunta I Starego.",
+        "text": "Bezpieczeństwo zapewnione na południu Polski przez króla Zygmunta I Starego.",
         "audio": "W czasac",
         "status": 0,
         "label_x": 0,
@@ -409,13 +420,13 @@
       {
         "id": 1,
         "text": "W 1533 roku",
-        "audio": "",
+        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz kiedy to zrobił?",
         "empty": "W [____] roku",
         "hint1": "w [15__] roku",
         "accepted_answers": ["1533"],
         "status": 0,
         "label_x": 0,
-        "label_y": 60,
+        "label_y": 65,
         "label_width": 170,
         "label_background_color": "transparent",
         "label_border_width": 0,
@@ -428,13 +439,13 @@
       {
         "id": 2,
         "text": "zawarł pokój",
-        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z Imperium Osmańskim. Napisz co zrobił, aby zapewnić Polsce bezpieczeństwo na 90 lat.",
+        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz co zrobił?",
         "empty": "[______ _____]",
         "hint1": "[zaw___ pok__]",
         "accepted_answers": ["zawarł pokój","zawarzeć pokój"],
         "status": 0,
         "label_x": 0,
-        "label_y": 88,
+        "label_y": 93,
         "label_width": 170,
         "label_background_color": "transparent",
         "label_border_width": 0,
@@ -446,22 +457,84 @@
       },
       {
         "id": 3,
-        "text": "z Imperium Osmańskim.",
-        "audio": "W 1526 roku Imperium Osmańskie (dzisiaj Turcja) rozgromiło Węgrów i zbliżyło się do granic Polski. Król Zygmunt I Stary nie był w stanie pomóc Węgrom ale zawarł pokój z sułtanem (władca Imperium Osmańskiego) i zapewnił Polsce pokój z Turcją na 90 lat.",
-        "empty": "z [________ _________].",
-        "hint1": "z [Imp_____ Osma_____].",
+        "text": "z Imperium Osmańskim (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
+        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Jaka była nazwa państwa z którym się porozumiał? Dzisiaj to państo nazywa się Turcja.",
+        "empty": "z [________ _________] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
+        "hint1": "z [Imp_____ Osma_____] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
         "accepted_answers": ["Imperium Osmańskim","Imperium Osmańskie"],
         "status": 0,
         "label_x": 0,
-        "label_y": 120,
+        "label_y": 125,
         "label_width": 170,
         "label_background_color": "transparent",
         "label_border_width": 0,
-        "text_size": 14,
+        "text_size": 13,
         "text_alignment": "left",
         "label_alpha": 1,
         "picture_src": "his_000005_1",
         "picture_alpha": 1
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "",
+    "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+    "working_area_background_color": "#FFFFFF",
+    "canvas_width": 620,
+    "canvas_height": 400,
+    "descriptions": [
+      {
+        "id": 1,
+        "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
+        "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+        "status": 0,
+        "label_x": 0,
+        "label_y": 0,
+        "label_width": 620,
+        "label_background_color": "transparent",
+        "label_border_width": 0,
+        "text_size": 15,
+        "label_alpha": 1
+      }
+    ],
+    "answers": [
+      {
+        "id": 1,
+        "text": "Zwiększył dochody skarbu państwa.",
+        "audio": "Ta moneta to srebrny grosz Zygmunta I Starego wybity w 1535 roku w mennicy w Gdańsku. Na widocznym awersie znajduje się popiersie króla w koronie oraz łacińska legenda otokowa SIGIS I REX PO DO TOCI PR, oznaczająca Zygmunt I, król Polski, pan całych Prus.",
+        "empty": "Zwiększył [. . . . . . .] skarbu państwa.",
+        "hint1": "Zwiększył [doch . . .] skarbu państwa.",
+        "accepted_answers": ["dochody","dochód","przychody","przychód","zysk","zyski"],
+        "status": 0,
+        "label_x": 0,
+        "label_y": 290,
+        "label_width": 250,
+        "label_background_color": "transparent",
+        "label_border_width": 0,
+        "text_size": 14,
+        "label_alpha": 1,
+        "picture_src": "his_000002_1",
+        "picture_alpha": 1
+      },
+      {
+        "id": 2,
+        "text": "Dobrał sobie mądrych doradców spośród senatorów, a nie szlachty.",
+        "audio": "Król Zygmunt I Stary uważał szlachtę za niedojrzałą do udziału w rządzeniu państwa i ją lekceważył.",
+        "empty": "Dobrał sobie [. . . . . . .   . . . . . . . .] spośród senatorów, a nie szlachty.",
+        "hint1": "Dobrał sobie [mąd . . . .   dora . . . .] spośród senatorów, a nie szlachty.",
+        "accepted_answers": ["mądrych doradców","mądrzy doradcy"],
+        "status": 0,
+        "label_x": 250,
+        "label_y": 290,
+        "label_width": 370,
+        "label_background_color": "transparent",
+        "label_border_width": 0,
+        "text_size": 14,
+        "label_alpha": 1,
+        "picture_src": "his_000002_2",
+        "picture_alpha": 1
+
       }
     ]
   }
