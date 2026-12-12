@@ -301,10 +301,24 @@ fun QuestionStatusCrown(
             .size(24.dp)
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     ) {
+        val sx = size.width / 960f
+        val sy = size.height / 960f
+
         if (status >= 5) {
             with(painter) {
                 draw(size = size, colorFilter = ColorFilter.tint(progressColor))
             }
+            val fullInnerFillPath = Path().apply {
+                moveTo(250f * sx, 610f * sy)
+                lineTo(225f * sx, 395f * sy)
+                lineTo(347f * sx, 440f * sy)
+                lineTo(480f * sx, 255f * sy)
+                lineTo(613f * sx, 440f * sy)
+                lineTo(735f * sx, 395f * sy)
+                lineTo(710f * sx, 610f * sy)
+                close()
+            }
+            drawPath(path = fullInnerFillPath, color = progressColor)
             return@Canvas
         }
 
@@ -313,9 +327,6 @@ fun QuestionStatusCrown(
         }
 
         if (status >= 2) {
-            val sx = size.width / 960f
-            val sy = size.height / 960f
-
             val highlightPath = Path().apply {
                 // status >= 2: dolna kreska pod koroną (y in 720..800)
                 moveTo(0f, 695f * sy)
@@ -352,6 +363,27 @@ fun QuestionStatusCrown(
                 color = progressColor,
                 blendMode = BlendMode.SrcAtop
             )
+
+            if (status >= 3) {
+                val innerFillPath = Path().apply {
+                    // Wypełnienie wnętrza pierwszego od lewej trójkąta korony
+                    moveTo(250f * sx, 610f * sy)
+                    lineTo(225f * sx, 395f * sy)
+                    lineTo(347f * sx, 459f * sy)
+                    lineTo(388.18f * sx, 610f * sy)
+                    close()
+
+                    if (status >= 4) {
+                        // Wypełnienie wnętrza trzeciego od lewej (prawego) trójkąta korony
+                        moveTo(613f * sx, 459f * sy)
+                        lineTo(735f * sx, 395f * sy)
+                        lineTo(710f * sx, 610f * sy)
+                        lineTo(571.82f * sx, 610f * sy)
+                        close()
+                    }
+                }
+                drawPath(path = innerFillPath, color = progressColor)
+            }
         }
     }
 }
