@@ -12,13 +12,13 @@
     },
     {
       "value": 1,
-      "box_background_color": "#c2e1ff",
-      "text_color": "#000000"
+      "box_background_color": "#946f00",
+      "text_color": "#ffffff"
     },
     {
       "value": 2,
-      "box_background_color": "#00bbf9",
-      "text_color": "#000000"
+      "box_background_color": "#e1ad01",
+      "text_color": "#ffffff"
     },
     {
       "value": 3,
@@ -58,7 +58,7 @@
     "answered_status": "Już odpowiedziałeś prawidłowo na to pytanie."
   },
   "colors": {
-    "current_lesson_tile_border": "#38b000"
+    "current_lesson_tile_border": "#003566"
   },
   "stats": {
     "min_session_dur_ths": 10
