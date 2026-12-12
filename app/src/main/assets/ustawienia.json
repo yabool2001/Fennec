@@ -63,6 +63,9 @@
   "stats": {
     "min_session_dur_ths": 10
   },
+  "slide": {
+    "current_previous_visit_time_min_perdiod_seconds": 180
+  },
   "iso3166-1-A-2": "PL",
   "distinction_time": 10,
   "CQPA_input_text_message": "Dotknij pytania na które chcesz odpowiedzieć.",

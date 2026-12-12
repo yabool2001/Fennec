@@ -111,8 +111,16 @@ class MainActivity : ComponentActivity() {
         if (!hasFocus && !isChangingConfigurations) {
             AppGlobalState.isWindowFocused = false
             SessionStatsTracker.endSession(this)
+            SlideVisitTracker.exitCurrentSlide(this)
         } else if (hasFocus) {
             AppGlobalState.isWindowFocused = true
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) {
+            SlideVisitTracker.exitCurrentSlide(this)
         }
     }
 }
@@ -682,21 +690,24 @@ fun resetChapterProgress(context: Context, databaseFilename: String) {
         return
     }
 
-    try {
-        val jsonArray = JSONArray(assetsJsonString)
-        for (i in 0 until jsonArray.length()) {
-            val lessonObj = jsonArray.optJSONObject(i) ?: continue
-            val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
-            if (qArray != null) {
-                for (j in 0 until qArray.length()) {
-                    val qObj = qArray.optJSONObject(j) ?: continue
-                    qObj.put("status", 0)
+    synchronized(lessonFileLock) {
+        try {
+            val jsonArray = JSONArray(assetsJsonString)
+            for (i in 0 until jsonArray.length()) {
+                val lessonObj = jsonArray.optJSONObject(i) ?: continue
+                lessonObj.remove(LAST_VISIT_END_TIME_KEY)
+                val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
+                if (qArray != null) {
+                    for (j in 0 until qArray.length()) {
+                        val qObj = qArray.optJSONObject(j) ?: continue
+                        qObj.put("status", 0)
+                    }
                 }
             }
+            writeLessonFileAtomically(file, jsonArray.toString(2))
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
-        file.writeText(jsonArray.toString(2))
-    } catch (e: Exception) {
-        e.printStackTrace()
     }
 }
 

@@ -118,7 +118,8 @@ data class LessonData(
     val canvasHeight: Float,
     val questions: List<QuestionData>,
     val descriptions: List<DescriptionData> = emptyList(),
-    val audio: String = ""
+    val audio: String = "",
+    var lastVisitEndTime: String? = null
 )
 
 fun parseTextAlign(alignStr: String): TextAlign {
@@ -577,6 +578,53 @@ fun calculateChapterProgress(allLessons: List<LessonData>, maxStatusValue: Int =
     return percent.coerceIn(0, 100)
 }
 
+internal val lessonFileLock = Any()
+
+private fun readSavedLessonProgress(
+    file: File
+): Pair<MutableMap<Pair<Int, Int>, Int>, MutableMap<Int, String>> {
+    val savedStatuses = mutableMapOf<Pair<Int, Int>, Int>()
+    val savedLastVisitEndTimes = mutableMapOf<Int, String>()
+    if (!file.exists()) return Pair(savedStatuses, savedLastVisitEndTimes)
+
+    try {
+        val savedJsonArray = JSONArray(file.readText())
+        for (i in 0 until savedJsonArray.length()) {
+            val lessonObj = savedJsonArray.optJSONObject(i) ?: continue
+            val lId = lessonObj.optInt("id", i + 1)
+            val savedEndTime = lessonObj.optString(LAST_VISIT_END_TIME_KEY, "").trim()
+            if (savedEndTime.isNotEmpty()) {
+                savedLastVisitEndTimes[lId] = savedEndTime
+            }
+            val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
+            if (qArray != null) {
+                for (j in 0 until qArray.length()) {
+                    val qObj = qArray.optJSONObject(j) ?: continue
+                    val qId = qObj.optInt("id", j + 1)
+                    val st = qObj.optInt("status", 0)
+                    savedStatuses[Pair(lId, qId)] = st
+                }
+            }
+        }
+    } catch (_: Exception) {}
+
+    return Pair(savedStatuses, savedLastVisitEndTimes)
+}
+
+internal fun writeLessonFileAtomically(file: File, content: String) {
+    val tmpFile = File(file.parentFile, "${file.name}.tmp")
+    try {
+        tmpFile.writeText(content)
+        if (!tmpFile.renameTo(file)) {
+            file.writeText(content)
+            tmpFile.delete()
+        }
+    } catch (_: Exception) {
+        tmpFile.delete()
+        file.writeText(content)
+    }
+}
+
 fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
     val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
 
@@ -586,25 +634,9 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
         return emptyList()
     }
 
-    val savedStatuses = mutableMapOf<Pair<Int, Int>, Int>()
     val savedFile = File(context.filesDir, filename)
-    if (savedFile.exists()) {
-        try {
-            val savedJsonArray = JSONArray(savedFile.readText())
-            for (i in 0 until savedJsonArray.length()) {
-                val lessonObj = savedJsonArray.optJSONObject(i) ?: continue
-                val lId = lessonObj.optInt("id", i + 1)
-                val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
-                if (qArray != null) {
-                    for (j in 0 until qArray.length()) {
-                        val qObj = qArray.optJSONObject(j) ?: continue
-                        val qId = qObj.optInt("id", j + 1)
-                        val st = qObj.optInt("status", 0)
-                        savedStatuses[Pair(lId, qId)] = st
-                    }
-                }
-            }
-        } catch (_: Exception) {}
+    val (savedStatuses, savedLastVisitEndTimes) = synchronized(lessonFileLock) {
+        readSavedLessonProgress(savedFile)
     }
 
     val defaultTask = loadDefaultTask(context)
@@ -807,6 +839,9 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
             }
         }
 
+        val lastVisitEndTime = savedLastVisitEndTimes[id]
+            ?: obj.optString(LAST_VISIT_END_TIME_KEY, "").trim().ifEmpty { null }
+
         lessons.add(
             LessonData(
                 id = id,
@@ -817,12 +852,62 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
                 canvasHeight = canvasHeight,
                 questions = questions,
                 descriptions = descriptions,
-                audio = lessonAudio
+                audio = lessonAudio,
+                lastVisitEndTime = lastVisitEndTime
             )
         )
     }
 
     return lessons
+}
+
+private fun updateLessonDatabaseFile(
+    context: Context,
+    databaseFilename: String,
+    mutate: (
+        savedStatuses: MutableMap<Pair<Int, Int>, Int>,
+        savedLastVisitEndTimes: MutableMap<Int, String>,
+    ) -> Unit,
+) {
+    val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
+    val file = File(context.filesDir, filename)
+
+    val assetsJsonString = try {
+        context.assets.open(filename).bufferedReader().use { it.readText() }
+    } catch (_: Exception) {
+        return
+    }
+
+    synchronized(lessonFileLock) {
+        try {
+            val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(file)
+            mutate(savedStatuses, savedLastVisitEndTimes)
+
+            val jsonArray = JSONArray(assetsJsonString)
+            for (i in 0 until jsonArray.length()) {
+                val lessonObj = jsonArray.optJSONObject(i) ?: continue
+                val lId = lessonObj.optInt("id", i + 1)
+
+                val savedEndTime = savedLastVisitEndTimes[lId]
+                if (!savedEndTime.isNullOrEmpty()) {
+                    lessonObj.put(LAST_VISIT_END_TIME_KEY, savedEndTime)
+                }
+
+                val questionsArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
+                if (questionsArray != null) {
+                    for (j in 0 until questionsArray.length()) {
+                        val qObj = questionsArray.optJSONObject(j) ?: continue
+                        val qId = qObj.optInt("id", j + 1)
+                        val st = savedStatuses[Pair(lId, qId)] ?: qObj.optInt("status", 0)
+                        qObj.put("status", st)
+                    }
+                }
+            }
+            writeLessonFileAtomically(file, jsonArray.toString(2))
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 }
 
 fun saveQuestionStatus(
@@ -832,55 +917,19 @@ fun saveQuestionStatus(
     questionId: Int,
     newStatus: Int
 ) {
-    val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
-    val file = File(context.filesDir, filename)
-
-    val assetsJsonString = try {
-        context.assets.open(filename).bufferedReader().use { it.readText() }
-    } catch (e: Exception) {
-        return
-    }
-
-    try {
-        val savedStatuses = mutableMapOf<Pair<Int, Int>, Int>()
-        if (file.exists()) {
-            try {
-                val existingArr = JSONArray(file.readText())
-                for (i in 0 until existingArr.length()) {
-                    val lObj = existingArr.optJSONObject(i) ?: continue
-                    val lId = lObj.optInt("id", i + 1)
-                    val qArray = lObj.optJSONArray("questions") ?: lObj.optJSONArray("answers")
-                    if (qArray != null) {
-                        for (j in 0 until qArray.length()) {
-                            val qObj = qArray.optJSONObject(j) ?: continue
-                            val qId = qObj.optInt("id", j + 1)
-                            val st = qObj.optInt("status", 0)
-                            savedStatuses[Pair(lId, qId)] = st
-                        }
-                    }
-                }
-            } catch (_: Exception) {}
-        }
-
+    updateLessonDatabaseFile(context, databaseFilename) { savedStatuses, _ ->
         savedStatuses[Pair(lessonId, questionId)] = newStatus
+    }
+}
 
-        val jsonArray = JSONArray(assetsJsonString)
-        for (i in 0 until jsonArray.length()) {
-            val lessonObj = jsonArray.optJSONObject(i) ?: continue
-            val lId = lessonObj.optInt("id", i + 1)
-            val questionsArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
-            if (questionsArray != null) {
-                for (j in 0 until questionsArray.length()) {
-                    val qObj = questionsArray.optJSONObject(j) ?: continue
-                    val qId = qObj.optInt("id", j + 1)
-                    val st = savedStatuses[Pair(lId, qId)] ?: qObj.optInt("status", 0)
-                    qObj.put("status", st)
-                }
-            }
-        }
-        file.writeText(jsonArray.toString(2))
-    } catch (e: Exception) {
-        e.printStackTrace()
+fun saveLessonLastVisitEndTime(
+    context: Context,
+    databaseFilename: String,
+    lessonId: Int,
+    lastVisitEndTimeUtc: String = formatUtcTimestamp()
+) {
+    updateLessonDatabaseFile(context, databaseFilename) { _, savedLastVisitEndTimes ->
+        savedLastVisitEndTimes[lessonId] = lastVisitEndTimeUtc
     }
 }
 
@@ -1142,6 +1191,12 @@ fun LabellingGameScreen(
                     isLifecycleResumed = false
                     if (activity?.isChangingConfigurations != true) {
                         SessionStatsTracker.endSession(context)
+                        SlideVisitTracker.exitCurrentSlide(context)
+                    }
+                }
+                Lifecycle.Event.ON_STOP -> {
+                    if (activity?.isChangingConfigurations != true) {
+                        SlideVisitTracker.exitCurrentSlide(context)
                     }
                 }
                 else -> Unit
@@ -1168,10 +1223,34 @@ fun LabellingGameScreen(
         }
     }
 
+    LaunchedEffect(databaseFilename, currentLesson?.id, isSessionActive) {
+        val lesson = currentLesson
+        if (isSessionActive && lesson != null) {
+            SlideVisitTracker.enterSlide(
+                context = context,
+                databaseFilename = databaseFilename,
+                lessonId = lesson.id,
+                onVisitEnded = { endTime ->
+                    lesson.lastVisitEndTime = endTime
+                },
+            )
+        } else if (activity?.isChangingConfigurations != true) {
+            SlideVisitTracker.exitCurrentSlide(context)
+        }
+    }
+
     DisposableEffect(sessionKey) {
         onDispose {
             if (activity?.isChangingConfigurations != true) {
                 SessionStatsTracker.endSession(context)
+            }
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (activity?.isChangingConfigurations != true) {
+                SlideVisitTracker.exitCurrentSlide(context)
             }
         }
     }
