@@ -6,6 +6,7 @@ import android.view.ViewTreeObserver
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,7 +31,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -246,6 +252,106 @@ fun loadStatusTextColors(context: Context): Map<Int, Color> {
         if (map.isEmpty()) defaultMap else map
     } catch (_: Exception) {
         defaultMap
+    }
+}
+
+fun loadAnswerProgressIconColor(context: Context): Color {
+    val defaultColor = Color(0xFFFFC300)
+    val jsonString = try {
+        context.assets.open("ustawienia.json").bufferedReader().use { it.readText() }
+    } catch (_: Exception) {
+        return defaultColor
+    }
+
+    return try {
+        val obj = JSONObject(jsonString)
+        val array = obj.optJSONArray("status") ?: return defaultColor
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            val colorStr = item.optString("answer_progress_icon_color", "").trim()
+            if (colorStr.isNotEmpty()) {
+                val hex = if (colorStr.startsWith("0x") || colorStr.startsWith("0X")) {
+                    "#" + colorStr.substring(2)
+                } else if (!colorStr.startsWith("#")) {
+                    "#$colorStr"
+                } else colorStr
+                try {
+                    return Color(android.graphics.Color.parseColor(hex))
+                } catch (_: Exception) {}
+            }
+        }
+        defaultColor
+    } catch (_: Exception) {
+        defaultColor
+    }
+}
+
+@Composable
+fun QuestionStatusCrown(
+    status: Int,
+    progressColor: Color,
+    modifier: Modifier = Modifier,
+    naturalColor: Color = LocalContentColor.current
+) {
+    val painter = painterResource(id = R.drawable.crown_24px)
+
+    Canvas(
+        modifier = modifier
+            .size(24.dp)
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+    ) {
+        if (status >= 5) {
+            with(painter) {
+                draw(size = size, colorFilter = ColorFilter.tint(progressColor))
+            }
+            return@Canvas
+        }
+
+        with(painter) {
+            draw(size = size, colorFilter = ColorFilter.tint(naturalColor))
+        }
+
+        if (status >= 2) {
+            val sx = size.width / 960f
+            val sy = size.height / 960f
+
+            val highlightPath = Path().apply {
+                // status >= 2: dolna kreska pod koroną (y in 720..800)
+                moveTo(0f, 695f * sy)
+                lineTo(960f * sx, 695f * sy)
+                lineTo(960f * sx, 960f * sy)
+                lineTo(0f, 960f * sy)
+                close()
+
+                if (status >= 3) {
+                    // status >= 3: pierwszy od lewej trójkąt korony z kropką nad nim
+                    moveTo(0f, 0f)
+                    lineTo(320f * sx, 0f)
+                    lineTo(320f * sx, 360f * sy)
+                    lineTo(401.82f * sx, 660f * sy)
+                    lineTo(401.82f * sx, 685f * sy)
+                    lineTo(0f, 685f * sy)
+                    close()
+                }
+
+                if (status >= 4) {
+                    // status >= 4: trzeci od lewej (prawy) trójkąt korony z kropką nad nim
+                    moveTo(640f * sx, 0f)
+                    lineTo(960f * sx, 0f)
+                    lineTo(960f * sx, 685f * sy)
+                    lineTo(558.18f * sx, 685f * sy)
+                    lineTo(558.18f * sx, 660f * sy)
+                    lineTo(640f * sx, 360f * sy)
+                    close()
+                }
+            }
+
+            drawPath(
+                path = highlightPath,
+                color = progressColor,
+                blendMode = BlendMode.SrcAtop
+            )
+        }
     }
 }
 
@@ -862,6 +968,7 @@ fun LabellingGameScreen(
 
     val statusColors = remember { loadStatusColors(context) }
     val statusTextColors = remember { loadStatusTextColors(context) }
+    val answerProgressIconColor = remember { loadAnswerProgressIconColor(context) }
     val answerTextColors = remember { loadAnswerTextColors(context) }
     val maxStatusValue = remember(answerTextColors) {
         answerTextColors.keys.maxOrNull() ?: 5
@@ -967,6 +1074,7 @@ fun LabellingGameScreen(
     var guessedItems by remember(currentLesson) { mutableStateOf(knownItemIds) }
     var lastGuessedItem by remember(currentLesson) { mutableStateOf<Int?>(null) }
     var pulseTrigger by remember(currentLesson) { mutableIntStateOf(0) }
+    var statusRevision by remember(currentLesson) { mutableIntStateOf(0) }
     var inputText by rememberSaveable(currentLesson?.id) { mutableStateOf("") }
     var hintLevel by rememberSaveable(currentLesson?.id) { mutableIntStateOf(0) } // 0: empty, 1: hint1, 2: text
 
@@ -977,7 +1085,7 @@ fun LabellingGameScreen(
         }
     }
 
-    val chapterProgress = remember(allLessons, guessedItems, maxStatusValue) {
+    val chapterProgress = remember(allLessons, guessedItems, statusRevision, maxStatusValue) {
         calculateChapterProgress(allLessons, maxStatusValue)
     }
 
@@ -1547,82 +1655,43 @@ fun LabellingGameScreen(
             }
         }
 
-        // Segmented Progress Bar: 3 stacked vertical bars per question
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            val totalParts = questions.size
-            val color0 = statusColors[0] ?: Color.Transparent
-            val color1 = statusColors[1] ?: Color(0xFFE57373)
-            val color2 = statusColors[2] ?: Color(0xFFFFB74D)
-            val color3 = statusColors[3] ?: Color(0xFF4CAF50)
-            val outlineColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
-
-            for (i in 0 until totalParts) {
-                val q = questions.getOrNull(i)
-                val qStatus = q?.status ?: 0
-
-                val bottomColor = when {
-                    qStatus == 1 -> color1
-                    qStatus == 2 -> color2
-                    qStatus >= 3 -> color3
-                    else -> color0
-                }
-
-                val middleColor = when {
-                    qStatus >= 4 -> color3
-                    else -> color0
-                }
-
-                val topColor = when {
-                    qStatus >= 5 -> color3
-                    else -> color0
-                }
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+        // Crown Progress Row: "Lekcja: " + crowns on the left, "Rozdział: X%" on the right
+        if (questions.isNotEmpty()) {
+            @Suppress("UNUSED_EXPRESSION")
+            statusRevision
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Lekcja: ",
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false
+                )
+                FlowRow(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(top = 1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    // Top Bar (Bar 3)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .background(topColor, RoundedCornerShape(2.dp))
-                            .border(
-                                width = 1.dp,
-                                color = if (topColor == Color.Transparent) outlineColor else Color.Transparent,
-                                shape = RoundedCornerShape(2.dp)
+                    for (q in questions) {
+                        key(q.id) {
+                            QuestionStatusCrown(
+                                status = q.status,
+                                progressColor = answerProgressIconColor
                             )
-                    )
-                    // Middle Bar (Bar 2)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .background(middleColor, RoundedCornerShape(2.dp))
-                            .border(
-                                width = 1.dp,
-                                color = if (middleColor == Color.Transparent) outlineColor else Color.Transparent,
-                                shape = RoundedCornerShape(2.dp)
-                            )
-                    )
-                    // Bottom Bar (Bar 1)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(4.dp)
-                            .background(bottomColor, RoundedCornerShape(2.dp))
-                            .border(
-                                width = 1.dp,
-                                color = if (bottomColor == Color.Transparent) outlineColor else Color.Transparent,
-                                shape = RoundedCornerShape(2.dp)
-                            )
-                    )
+                        }
+                    }
                 }
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "Rozdział: $chapterProgress%",
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false
+                )
             }
         }
 
@@ -1762,6 +1831,7 @@ fun LabellingGameScreen(
                             }
                             val newStatus = maxOf(oldStatus, proposedStatus).coerceAtMost(maxStatusValue)
                             match.status = newStatus
+                            statusRevision++
 
                             saveQuestionStatus(
                                 context = context,
