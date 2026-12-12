@@ -41,10 +41,10 @@ fun calculateElapsedSinceLastVisitMs(
 
 internal class SlideVisitCoordinator(
     private val nowProvider: () -> Instant = { Instant.now() },
-    private val onPersist: (databaseFilename: String, lessonId: Int, utcTimestamp: String) -> Unit,
+    private val onPersist: (databaseId: Int, lessonId: Int, utcTimestamp: String) -> Unit,
 ) {
     private data class ActiveSlide(
-        val databaseFilename: String,
+        val databaseId: Int,
         val lessonId: Int,
         var onVisitEnded: ((String) -> Unit)?,
     )
@@ -53,22 +53,22 @@ internal class SlideVisitCoordinator(
 
     @Synchronized
     fun enterSlide(
-        databaseFilename: String,
+        databaseId: Int,
         lessonId: Int,
         onVisitEnded: ((String) -> Unit)? = null,
     ): String? {
-        val normalizedDb = databaseFilename.ifEmpty { "bio_lekcje.json" }
+        val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
         val current = activeSlide
         var savedPreviousTimestamp: String? = null
         if (current != null) {
-            if (current.databaseFilename == normalizedDb && current.lessonId == lessonId) {
+            if ((current.databaseId == normalizedDbId) && (current.lessonId == lessonId)) {
                 current.onVisitEnded = onVisitEnded
                 return null
             }
             savedPreviousTimestamp = finishSlideLocked(current)
         }
         activeSlide = ActiveSlide(
-            databaseFilename = normalizedDb,
+            databaseId = normalizedDbId,
             lessonId = lessonId,
             onVisitEnded = onVisitEnded,
         )
@@ -83,12 +83,12 @@ internal class SlideVisitCoordinator(
     }
 
     @Synchronized
-    fun activeSlideKey(): Pair<String, Int>? =
-        activeSlide?.let { Pair(it.databaseFilename, it.lessonId) }
+    fun activeSlideKey(): Pair<Int, Int>? =
+        activeSlide?.let { slide -> Pair(slide.databaseId, slide.lessonId) }
 
     private fun finishSlideLocked(slide: ActiveSlide): String {
         val timestamp = formatUtcTimestamp(nowProvider())
-        onPersist(slide.databaseFilename, slide.lessonId, timestamp)
+        onPersist(slide.databaseId, slide.lessonId, timestamp)
         slide.onVisitEnded?.invoke(timestamp)
         return timestamp
     }
@@ -98,28 +98,26 @@ object SlideVisitTracker {
     @Volatile
     private var appContext: Context? = null
 
-    private val coordinator = SlideVisitCoordinator(
-        onPersist = { databaseFilename, lessonId, utcTimestamp ->
-            val ctx = appContext ?: return@SlideVisitCoordinator
-            saveLessonLastVisitEndTime(
-                context = ctx,
-                databaseFilename = databaseFilename,
-                lessonId = lessonId,
-                lastVisitEndTimeUtc = utcTimestamp,
-            )
-        }
-    )
+    private val coordinator = SlideVisitCoordinator { databaseId, lessonId, utcTimestamp ->
+        val ctx = appContext ?: return@SlideVisitCoordinator
+        saveLessonLastVisitEndTime(
+            context = ctx,
+            databaseId = databaseId,
+            lessonId = lessonId,
+            lastVisitEndTimeUtc = utcTimestamp,
+        )
+    }
 
     @Synchronized
     fun enterSlide(
         context: Context,
-        databaseFilename: String,
+        databaseId: Int,
         lessonId: Int,
         onVisitEnded: ((String) -> Unit)? = null,
     ): String? {
         appContext = context.applicationContext
         return coordinator.enterSlide(
-            databaseFilename = databaseFilename,
+            databaseId = databaseId,
             lessonId = lessonId,
             onVisitEnded = onVisitEnded,
         )

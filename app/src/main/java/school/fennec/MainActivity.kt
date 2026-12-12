@@ -215,9 +215,9 @@ data class Chapter(
     var isFavorite: Int = 0,
     val resFilename: String?,
     val imageResId: Int?,
-    val podstawyDatabase: String = "bio_lekcje.json",
+    val podstawyDatabaseId: Int = DEFAULT_LESSON_DATABASE_ID,
     val podstawyLessonIds: List<Int> = emptyList(),
-    val rozszerzenieDatabase: String = "bio_lekcje.json",
+    val rozszerzenieDatabaseId: Int = DEFAULT_LESSON_DATABASE_ID,
     val rozszerzenieLessonIds: List<Int> = emptyList(),
     val textbookId: Int = 0,
     val textbookTitle: String = "",
@@ -348,11 +348,9 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                 val podstawyObj = chObj.optJSONObject("podstawy")
                 val rozszerzenieObj = chObj.optJSONObject("rozszerzenie")
 
-                var podstawyDb = "bio_lekcje.json"
+                val podstawyDbId = parseLessonDatabaseId(context, podstawyObj)
                 val podstawyLessonIds = mutableListOf<Int>()
                 if (podstawyObj != null) {
-                    val db = podstawyObj.optString("database", "").ifEmpty { podstawyObj.optString("databse", "") }
-                    if (db.isNotEmpty()) podstawyDb = db
                     val arr = podstawyObj.optJSONArray("lekcje")
                     if (arr != null) {
                         for (k in 0 until arr.length()) {
@@ -361,11 +359,9 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                     }
                 }
 
-                var rozszerzenieDb = "bio_lekcje.json"
+                val rozszerzenieDbId = parseLessonDatabaseId(context, rozszerzenieObj, defaultDatabaseId = podstawyDbId)
                 val rozszerzenieLessonIds = mutableListOf<Int>()
                 if (rozszerzenieObj != null) {
-                    val db = rozszerzenieObj.optString("database", "").ifEmpty { rozszerzenieObj.optString("databse", "") }
-                    if (db.isNotEmpty()) rozszerzenieDb = db
                     val arr = rozszerzenieObj.optJSONArray("lekcje")
                     if (arr != null) {
                         for (k in 0 until arr.length()) {
@@ -382,9 +378,9 @@ fun loadAllTextbooks(context: Context): List<Textbook> {
                         isFavorite = isFav,
                         resFilename = chResFilename.ifEmpty { null },
                         imageResId = if (chResId != 0) chResId else null,
-                        podstawyDatabase = podstawyDb,
+                        podstawyDatabaseId = podstawyDbId,
                         podstawyLessonIds = podstawyLessonIds,
-                        rozszerzenieDatabase = rozszerzenieDb,
+                        rozszerzenieDatabaseId = rozszerzenieDbId,
                         rozszerzenieLessonIds = rozszerzenieLessonIds,
                         textbookId = textbookId,
                         textbookTitle = tbTitle,
@@ -680,31 +676,61 @@ fun ChapterSelectionScreen(
     }
 }
 
-fun resetChapterProgress(context: Context, databaseFilename: String) {
-    val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
-    val file = File(context.filesDir, filename)
-
-    val assetsJsonString = try {
-        context.assets.open(filename).bufferedReader().use { it.readText() }
-    } catch (e: Exception) {
-        return
-    }
+fun resetChapterProgress(
+    context: Context,
+    databaseId: Int,
+    lessonIdsToReset: List<Int> = emptyList(),
+) {
+    val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
+    val resolvedDb = LessonDatabaseCatalog.openLessonDatabaseFromAssets(context, normalizedDbId)
+        ?: return
+    val file = File(context.filesDir, resolvedDb.assetFilename)
+    val filterIds = lessonIdsToReset.toSet()
 
     synchronized(lessonFileLock) {
         try {
-            val jsonArray = JSONArray(assetsJsonString)
+            val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(
+                file = file,
+                expectedDatabaseId = normalizedDbId,
+            )
+
+            val jsonArray = resolvedDb.lessonsArray
             for (i in 0 until jsonArray.length()) {
                 val lessonObj = jsonArray.optJSONObject(i) ?: continue
-                lessonObj.remove(LAST_VISIT_END_TIME_KEY)
+                val lId = lessonObj.optInt("id", i + 1)
+                val shouldResetLesson = filterIds.isEmpty() || lId in filterIds
+
+                if (shouldResetLesson) {
+                    lessonObj.remove(LAST_VISIT_END_TIME_KEY)
+                } else {
+                    val savedEndTime = savedLastVisitEndTimes[lId]
+                    if (!savedEndTime.isNullOrEmpty()) {
+                        lessonObj.put(LAST_VISIT_END_TIME_KEY, savedEndTime)
+                    } else {
+                        lessonObj.remove(LAST_VISIT_END_TIME_KEY)
+                    }
+                }
+
                 val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
                 if (qArray != null) {
                     for (j in 0 until qArray.length()) {
                         val qObj = qArray.optJSONObject(j) ?: continue
-                        qObj.put("status", 0)
+                        val qId = qObj.optInt("id", j + 1)
+                        val st = if (shouldResetLesson) {
+                            0
+                        } else {
+                            savedStatuses[Pair(lId, qId)] ?: qObj.optInt("status", 0)
+                        }
+                        qObj.put("status", st)
                     }
                 }
             }
-            writeLessonFileAtomically(file, jsonArray.toString(2))
+
+            val rootToSave = resolvedDb.rootJsonObject ?: org.json.JSONObject().apply {
+                put("id", normalizedDbId)
+                put(LESSON_ARRAY_KEY, jsonArray)
+            }
+            writeLessonFileAtomically(file, rootToSave.toString(2))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -814,12 +840,17 @@ fun LearningOptionsScreen(
             onClick = {
                 val chapter = AppGlobalState.selectedChapter
                 val isPodstawy = AppGlobalState.selectedLevel.equals("Podstawy", ignoreCase = true)
-                val dbFilename = if (isPodstawy) {
-                    chapter?.podstawyDatabase ?: "bio_lekcje.json"
+                val dbId = if (isPodstawy) {
+                    chapter?.podstawyDatabaseId ?: DEFAULT_LESSON_DATABASE_ID
                 } else {
-                    chapter?.rozszerzenieDatabase ?: "bio_lekcje.json"
+                    chapter?.rozszerzenieDatabaseId ?: DEFAULT_LESSON_DATABASE_ID
                 }
-                resetChapterProgress(context, dbFilename)
+                val lessonIds = if (isPodstawy) {
+                    chapter?.podstawyLessonIds.orEmpty()
+                } else {
+                    chapter?.rozszerzenieLessonIds.orEmpty()
+                }
+                resetChapterProgress(context, dbId, lessonIds)
             },
             modifier = Modifier
                 .padding(bottom = 32.dp)
@@ -900,8 +931,7 @@ fun FavoritesScreen(
         for (tb in allTextbooks) {
             for (ch in tb.chapters) {
                 if (ch.isFavorite == 1) {
-                    val db = ch.podstawyDatabase.ifEmpty { "bio_lekcje.json" }
-                    val lessons = loadLessons(context, db)
+                    val lessons = loadLessons(context, ch.podstawyDatabaseId)
                     val allowed = if (ch.podstawyLessonIds.isNotEmpty()) {
                         val lessonsById = lessons.associateBy { it.id }
                         ch.podstawyLessonIds.mapNotNull { id -> lessonsById[id] }

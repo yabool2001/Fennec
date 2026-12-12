@@ -580,15 +580,21 @@ fun calculateChapterProgress(allLessons: List<LessonData>, maxStatusValue: Int =
 
 internal val lessonFileLock = Any()
 
-private fun readSavedLessonProgress(
-    file: File
+internal fun readSavedLessonProgress(
+    file: File,
+    expectedDatabaseId: Int? = null,
 ): Pair<MutableMap<Pair<Int, Int>, Int>, MutableMap<Int, String>> {
     val savedStatuses = mutableMapOf<Pair<Int, Int>, Int>()
     val savedLastVisitEndTimes = mutableMapOf<Int, String>()
     if (!file.exists()) return Pair(savedStatuses, savedLastVisitEndTimes)
 
     try {
-        val savedJsonArray = JSONArray(file.readText())
+        val rawText = file.readText()
+        val extracted = extractLessonsArrayFromJson(rawText, expectedDatabaseId)
+            ?: extractLessonsArrayFromJson(rawText, null)
+            ?: return Pair(savedStatuses, savedLastVisitEndTimes)
+        val savedJsonArray = extracted.second
+
         for (i in 0 until savedJsonArray.length()) {
             val lessonObj = savedJsonArray.optJSONObject(i) ?: continue
             val lId = lessonObj.optInt("id", i + 1)
@@ -625,22 +631,18 @@ internal fun writeLessonFileAtomically(file: File, content: String) {
     }
 }
 
-fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
-    val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
+fun loadLessons(context: Context, databaseId: Int): List<LessonData> {
+    val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
+    val resolvedDb = LessonDatabaseCatalog.openLessonDatabaseFromAssets(context, normalizedDbId)
+        ?: return emptyList()
 
-    val assetsJsonString = try {
-        context.assets.open(filename).bufferedReader().use { it.readText() }
-    } catch (e: Exception) {
-        return emptyList()
-    }
-
-    val savedFile = File(context.filesDir, filename)
+    val savedFile = File(context.filesDir, resolvedDb.assetFilename)
     val (savedStatuses, savedLastVisitEndTimes) = synchronized(lessonFileLock) {
-        readSavedLessonProgress(savedFile)
+        readSavedLessonProgress(savedFile, expectedDatabaseId = normalizedDbId)
     }
 
     val defaultTask = loadDefaultTask(context)
-    val jsonArray = JSONArray(assetsJsonString)
+    val jsonArray = resolvedDb.lessonsArray
     val lessons = mutableListOf<LessonData>()
 
     for (i in 0 until jsonArray.length()) {
@@ -863,27 +865,26 @@ fun loadLessons(context: Context, databaseFilename: String): List<LessonData> {
 
 private fun updateLessonDatabaseFile(
     context: Context,
-    databaseFilename: String,
+    databaseId: Int,
     mutate: (
         savedStatuses: MutableMap<Pair<Int, Int>, Int>,
         savedLastVisitEndTimes: MutableMap<Int, String>,
     ) -> Unit,
 ) {
-    val filename = if (databaseFilename.isNotEmpty()) databaseFilename else "bio_lekcje.json"
-    val file = File(context.filesDir, filename)
-
-    val assetsJsonString = try {
-        context.assets.open(filename).bufferedReader().use { it.readText() }
-    } catch (_: Exception) {
-        return
-    }
+    val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
+    val resolvedDb = LessonDatabaseCatalog.openLessonDatabaseFromAssets(context, normalizedDbId)
+        ?: return
+    val file = File(context.filesDir, resolvedDb.assetFilename)
 
     synchronized(lessonFileLock) {
         try {
-            val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(file)
+            val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(
+                file = file,
+                expectedDatabaseId = normalizedDbId,
+            )
             mutate(savedStatuses, savedLastVisitEndTimes)
 
-            val jsonArray = JSONArray(assetsJsonString)
+            val jsonArray = resolvedDb.lessonsArray
             for (i in 0 until jsonArray.length()) {
                 val lessonObj = jsonArray.optJSONObject(i) ?: continue
                 val lId = lessonObj.optInt("id", i + 1)
@@ -891,6 +892,8 @@ private fun updateLessonDatabaseFile(
                 val savedEndTime = savedLastVisitEndTimes[lId]
                 if (!savedEndTime.isNullOrEmpty()) {
                     lessonObj.put(LAST_VISIT_END_TIME_KEY, savedEndTime)
+                } else {
+                    lessonObj.remove(LAST_VISIT_END_TIME_KEY)
                 }
 
                 val questionsArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
@@ -903,7 +906,12 @@ private fun updateLessonDatabaseFile(
                     }
                 }
             }
-            writeLessonFileAtomically(file, jsonArray.toString(2))
+
+            val rootToSave = resolvedDb.rootJsonObject ?: JSONObject().apply {
+                put("id", normalizedDbId)
+                put(LESSON_ARRAY_KEY, jsonArray)
+            }
+            writeLessonFileAtomically(file, rootToSave.toString(2))
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -912,23 +920,23 @@ private fun updateLessonDatabaseFile(
 
 fun saveQuestionStatus(
     context: Context,
-    databaseFilename: String,
+    databaseId: Int,
     lessonId: Int,
     questionId: Int,
     newStatus: Int
 ) {
-    updateLessonDatabaseFile(context, databaseFilename) { savedStatuses, _ ->
+    updateLessonDatabaseFile(context, databaseId) { savedStatuses, _ ->
         savedStatuses[Pair(lessonId, questionId)] = newStatus
     }
 }
 
 fun saveLessonLastVisitEndTime(
     context: Context,
-    databaseFilename: String,
+    databaseId: Int,
     lessonId: Int,
     lastVisitEndTimeUtc: String = formatUtcTimestamp()
 ) {
-    updateLessonDatabaseFile(context, databaseFilename) { _, savedLastVisitEndTimes ->
+    updateLessonDatabaseFile(context, databaseId) { _, savedLastVisitEndTimes ->
         savedLastVisitEndTimes[lessonId] = lastVisitEndTimeUtc
     }
 }
@@ -1003,10 +1011,10 @@ fun LabellingGameScreen(
 
     val isPodstawy = selectedLevel.equals("Podstawy", ignoreCase = true)
 
-    val databaseFilename = if (isPodstawy) {
-        selectedChapter?.podstawyDatabase ?: "bio_lekcje.json"
+    val databaseId = if (isPodstawy) {
+        selectedChapter?.podstawyDatabaseId ?: DEFAULT_LESSON_DATABASE_ID
     } else {
-        selectedChapter?.rozszerzenieDatabase ?: "bio_lekcje.json"
+        selectedChapter?.rozszerzenieDatabaseId ?: DEFAULT_LESSON_DATABASE_ID
     }
 
     val allowedLessonIds = if (isPodstawy) {
@@ -1081,8 +1089,8 @@ fun LabellingGameScreen(
         tts?.stop()
     }
 
-    val rawLessons = remember(databaseFilename) {
-        loadLessons(context, databaseFilename)
+    val rawLessons = remember(databaseId) {
+        loadLessons(context, databaseId)
     }
 
     val allLessons = remember(rawLessons, allowedLessonIds) {
@@ -1100,7 +1108,7 @@ fun LabellingGameScreen(
     val currentLesson = allLessons.getOrNull(currentLessonIndex)
 
     var lastSpokenLessonKey by rememberSaveable { mutableStateOf<String?>(null) }
-    val currentLessonKey = if (currentLesson != null) "${databaseFilename}_${currentLessonIndex}_${currentLesson.id}" else null
+    val currentLessonKey = if (currentLesson != null) "${databaseId}_${currentLessonIndex}_${currentLesson.id}" else null
 
     LaunchedEffect(currentLessonKey) {
         if (currentLessonKey != null && currentLessonKey != lastSpokenLessonKey) {
@@ -1223,12 +1231,12 @@ fun LabellingGameScreen(
         }
     }
 
-    LaunchedEffect(databaseFilename, currentLesson?.id, isSessionActive) {
+    LaunchedEffect(databaseId, currentLesson?.id, isSessionActive) {
         val lesson = currentLesson
         if (isSessionActive && lesson != null) {
             SlideVisitTracker.enterSlide(
                 context = context,
-                databaseFilename = databaseFilename,
+                databaseId = databaseId,
                 lessonId = lesson.id,
                 onVisitEnded = { endTime ->
                     lesson.lastVisitEndTime = endTime
@@ -1914,7 +1922,7 @@ fun LabellingGameScreen(
 
                             saveQuestionStatus(
                                 context = context,
-                                databaseFilename = databaseFilename,
+                                databaseId = databaseId,
                                 lessonId = currentLesson.id,
                                 questionId = match.id,
                                 newStatus = newStatus

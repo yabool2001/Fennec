@@ -1,541 +1,591 @@
-[
-  {
-    "id": 1,
-    "title": "Rozdział II. Złoty wiek",
-    "task": "",
-    "audio": "W tym rodziale zapoznasz się z historią Polski w latach 1506–1586, kiedy Rzeczpospolita osiągnęła szczyt potęgi terytorialnej, militarnej i gospodarczej. Nasz kraj budował dobrobyt płynący z eksportu zboża oraz przeżywał bezprecedensowy rozkwit kultury i nauki polskiego renesansu. W tym okresie powstały m.in. dzieła literacki Jana Kochanowskiego i naukowe Mikołaja Kopernika. Przewiń dalej palcem po slajdzie w od prawej do lewej, aby otworzyć kolejną lekcję.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 300,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "ROZDZIAŁ II. ZŁOTY WIEK",
-        "label_x": 0,
-        "label_y": 10,
-        "label_width": 620,
-        "label_border_width": 0,
-        "text_size": 24,
-        "text_underline": 1,
-        "label_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "Materiał podstawowy: 5. Czasy zygmuntowskie, 6. Tolerancja religijna w Polsce, 7. Gospodarka dawnej Polski, 8. Renesans w Polsce, 9. Unia lubelska, 10. Bezkrólewie i wolna elekcja, 11. Panowanie Stefana Batorego.",
-        "audio": "Materiał podstawowy obejmuje 7 tematów: Czasy zygmuntowskie, Tolerancja religijna w Polsce, Gospodarka dawnej Polski, Renesans w Polsce, Unia lubelska, Bezkrólewie i wolna elekcja, Panowanie Stefana Batorego.",
-        "label_x": 0,
-        "label_y": 70,
-        "label_width": 620,
-        "label_border_width": 0,
-        "text_size": 18,
-        "label_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "title": "5. Czasy zygmuntowskie",
-    "task": "",
-    "audio": "",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 300,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "5. Czasy zygmuntowskie",
-        "label_x": 0,
-        "label_y": 50,
-        "label_width": 620,
-        "label_border_width": 0,
-        "text_size": 24,
-        "text_underline": 1,
-        "label_alpha": 1
-      },
-      {
-        "id": 1,
-        "text": "Okres panowania królów:\n‣ Zygmunta I Starego\n‣ Zygmunta II Augusta",
-        "label_x": 100,
-        "label_y": 100,
-        "label_width": 620,
-        "label_border_width": 0,
-        "text_size": 18,
-        "text_alignment": "left",
-        "text_underline": 0,
-        "label_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "title": "Okres złotego wieku Polski i Litwy",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 600,
-    "canvas_height": 350,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Złoty wiek Polski i Litwy obejmuje:",
-        "label_x": 10,
-        "label_y": 1,
-        "label_width": 590,
-        "label_border_width": 0,
-        "text_size": 16,
-        "label_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "Zygmunt I Stary",
-        "label_x": 0,
-        "label_y": 285,
-        "label_width": 140,
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1
-      },
-      {
-        "id": 3,
-        "text": "Zygmunt II August",
-        "label_x": 150,
-        "label_y": 285,
-        "label_width": 140,
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1
-      },
-      {
-        "id": 3,
-        "text": "Sarkofag króla\nna Wawelu",
-        "label_x": 300,
-        "label_y": 285,
-        "label_width": 320,
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "czasy zygmuntowskie",
-        "empty": "[. . . . .   . . . . . . . . . . . . .]",
-        "hint1": "[cz . . . zyg . . . . . . . . . .]",
-        "accepted_answers": ["czasy zygmuntowskie"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 50,
-        "label_width": 290,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000001_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "od 1506",
-        "empty": "od [. . . .]",
-        "hint1": "od [15 . .]",
-        "accepted_answers": ["1506"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 80,
-        "label_width": 290,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1
-      },
-      {
-        "id": 3,
-        "text": "do śmierci Stefana Batorego",
-        "empty": "do śmierci króla [. . . . . . .   . . . . . . . .]",
-        "hint1": "do śmierci króla [Ste . . . .  Bato . . . .]",
-        "accepted_answers": ["Stefana Batorego","Stefan Batory"],
-        "status": 0,
-        "label_x": 300,
-        "label_y": 50,
-        "label_width": 320,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000001_2",
-        "picture_alpha": 1
-      },
-      {
-        "id": 4,
-        "text": "w 1586 r.",
-        "empty": "w [. . . .] r.",
-        "hint1": "w [15 . .] r.",
-        "accepted_answers": ["1586"],
-        "status": 0,
-        "label_x": 300,
-        "label_y": 105,
-        "label_width": 320,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "title": "",
-    "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 400,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
-        "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
-        "status": 0,
-        "label_x": 0,
-        "label_y": 0,
-        "label_width": 620,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 15,
-        "label_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "Zwiększył dochody skarbu państwa.",
-        "audio": "Ta moneta to srebrny grosz Zygmunta I Starego wybity w 1535 roku w mennicy w Gdańsku. Na widocznym awersie znajduje się popiersie króla w koronie oraz łacińska legenda otokowa SIGIS I REX PO DO TOCI PR, oznaczająca Zygmunt I, król Polski, pan całych Prus.",
-        "empty": "Zwiększył [. . . . . . .] skarbu państwa.",
-        "hint1": "Zwiększył [doch . . .] skarbu państwa.",
-        "accepted_answers": ["dochody","dochód","przychody","przychód","zysk","zyski"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 290,
-        "label_width": 250,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000002_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "Dobrał sobie mądrych doradców spośród senatorów, a nie szlachty.",
-        "audio": "Król Zygmunt I Stary uważał szlachtę za niedojrzałą do udziału w rządzeniu państwa i ją lekceważył.",
-        "empty": "Dobrał sobie [. . . . . . .   . . . . . . . .] spośród senatorów, a nie szlachty.",
-        "hint1": "Dobrał sobie [mąd . . . .   dora . . . .] spośród senatorów, a nie szlachty.",
-        "accepted_answers": ["mądrych doradców","mądrzy doradcy"],
-        "status": 0,
-        "label_x": 250,
-        "label_y": 290,
-        "label_width": 370,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000002_2",
-        "picture_alpha": 1
-
-      }
-    ]
-  },
-  {
-    "id": 5,
-    "title": "",
-    "audio": "W 1521 roku Polska i Zakon Krzyżacki zakończyły ostatnią wojnę polsko-krzyżacką i zawarły rozejm na 4 lata. Po upływie tego czasu wielki mistrz, nie uzyskując pomocy na ponowną wojnę z Polską, przekształcił państwo zakonne w świeckie księstwo zwane Prusami Książęcymi i uznał zależność od polskiego króla.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 400,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Lenno Polski za czasów króla Zygmunta I Starego.",
-        "audio": "Lenno Polski za czasów króla Zygmunta I Starego",
-        "status": 0,
-        "label_x": 0,
-        "label_y": 0,
-        "label_width": 620,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 15,
-        "label_alpha": 1,
-        "picture_src": "his_000003_0",
-        "picture_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "W 1525 roku",
-        "audio": "W którym roku władca Prus złożył Polsce przysięgę wierności?",
-        "empty": "W [____] roku",
-        "hint1": "W [15__] roku",
-        "accepted_answers": ["1525"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 60,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000003_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "król Zygmunt I Stary\nprzyjął hołd pruski,",
-        "audio": "Jak nazywało się wydarzenie, podczas którego władca Prus złożył Polsce przysięgę wierności?",
-        "empty": "król Zygmunt I Stary\n[_______ ____ ______],",
-        "hint1": "król Zygmunt I Stary\n[przy___ ho__ pru___],",
-        "accepted_answers": ["przyjął hołd pruski"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 88,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000003_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 3,
-        "text": "po którym Prusy Książęce stały się lennem Polski.",
-        "audio": "Władca Prus mógł sam rządzić w swoim kraju, ale musiał uznawać nad sobą władzę polskiego króla. W zamian za ochronę i prawo do zarządzania tymi ziemiami musiał być mu wierny oraz pomagać swoim wojskiem w razie wojny. Jak nazywa się państwo znajdujące się w takiej zależności od innego władcy?",
-        "empty": "po którym Prusy Książęce stały się ______ Polski.",
-        "hint1": "po którym Prusy Książęce stały się len___ Polski.",
-        "accepted_answers": ["lennem","lenno"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 187,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000003_1",
-        "picture_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "title": "Okres Zygmunta I Starego",
-    "audio": "Za czasów króla Zygmunta I Starego Polska przejeła bardzo ważny teren w którym znajduje się obecna stolica Polski.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 400,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Przejęcie terytorialne Polski za czasów króla Zygmunta I Starego.",
-        "audio": "Za czasów króla Zygmunta I Starego Polska przejeła bardzo ważny teren w którym znajduje się obecna stolica Polski.",
-        "status": 0,
-        "label_x": 0,
-        "label_y": 0,
-        "label_width": 620,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 15,
-        "label_alpha": 1,
-        "picture_src": "his_000004_0",
-        "picture_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "W 1529 roku król Zygmunt I Stary",
-        "audio": "W którym roku odbyło się przejęcie terytorialne Polski dokonane przez króla Zygmunta I Starego?",
-        "empty": "W [____] roku król Zygmunt I Stary",
-        "hint1": "W [15__] roku król Zygmunt I Stary",
-        "accepted_answers": ["1529"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 60,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000004_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "przyłączył Mazowsze do Polski.",
-        "audio": "Jak nazywa się teren i co z nim zrobił król Zygmunt I Stary?",
-        "empty": "[__________ ________].",
-        "hint1": "[przy______ Maz_____].",
-        "accepted_answers": ["przyłączył Mazowsze","przyłączyć Mazowsze"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 137,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000004_1",
-        "picture_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "title": "",
-    "audio": "W czasach króla Zygmunta I Starego potężne muzułmańskie imperium rządzone przez sułtana rozgromiło Węgrów i zbliżyło się bezpośrednio do granic Polski.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 400,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Bezpieczeństwo zapewnione na południu Polski przez króla Zygmunta I Starego.",
-        "audio": "W czasac",
-        "status": 0,
-        "label_x": 0,
-        "label_y": 0,
-        "label_width": 620,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 15,
-        "label_alpha": 1,
-        "picture_src": "his_000005_0",
-        "picture_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "W 1533 roku",
-        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz kiedy to zrobił?",
-        "empty": "W [____] roku",
-        "hint1": "w [15__] roku",
-        "accepted_answers": ["1533"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 65,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000005_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "zawarł pokój",
-        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz co zrobił?",
-        "empty": "[______ _____]",
-        "hint1": "[zaw___ pok__]",
-        "accepted_answers": ["zawarł pokój","zawarzeć pokój"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 93,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000005_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 3,
-        "text": "z Imperium Osmańskim (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
-        "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Jaka była nazwa państwa z którym się porozumiał? Dzisiaj to państo nazywa się Turcja.",
-        "empty": "z [________ _________] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
-        "hint1": "z [Imp_____ Osma_____] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
-        "accepted_answers": ["Imperium Osmańskim","Imperium Osmańskie"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 125,
-        "label_width": 170,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 13,
-        "text_alignment": "left",
-        "label_alpha": 1,
-        "picture_src": "his_000005_1",
-        "picture_alpha": 1
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "title": "",
-    "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
-    "working_area_background_color": "#FFFFFF",
-    "canvas_width": 620,
-    "canvas_height": 400,
-    "descriptions": [
-      {
-        "id": 1,
-        "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
-        "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
-        "status": 0,
-        "label_x": 0,
-        "label_y": 0,
-        "label_width": 620,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 15,
-        "label_alpha": 1
-      }
-    ],
-    "answers": [
-      {
-        "id": 1,
-        "text": "Zwiększył dochody skarbu państwa.",
-        "audio": "Ta moneta to srebrny grosz Zygmunta I Starego wybity w 1535 roku w mennicy w Gdańsku. Na widocznym awersie znajduje się popiersie króla w koronie oraz łacińska legenda otokowa SIGIS I REX PO DO TOCI PR, oznaczająca Zygmunt I, król Polski, pan całych Prus.",
-        "empty": "Zwiększył [. . . . . . .] skarbu państwa.",
-        "hint1": "Zwiększył [doch . . .] skarbu państwa.",
-        "accepted_answers": ["dochody","dochód","przychody","przychód","zysk","zyski"],
-        "status": 0,
-        "label_x": 0,
-        "label_y": 290,
-        "label_width": 250,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000002_1",
-        "picture_alpha": 1
-      },
-      {
-        "id": 2,
-        "text": "Dobrał sobie mądrych doradców spośród senatorów, a nie szlachty.",
-        "audio": "Król Zygmunt I Stary uważał szlachtę za niedojrzałą do udziału w rządzeniu państwa i ją lekceważył.",
-        "empty": "Dobrał sobie [. . . . . . .   . . . . . . . .] spośród senatorów, a nie szlachty.",
-        "hint1": "Dobrał sobie [mąd . . . .   dora . . . .] spośród senatorów, a nie szlachty.",
-        "accepted_answers": ["mądrych doradców","mądrzy doradcy"],
-        "status": 0,
-        "label_x": 250,
-        "label_y": 290,
-        "label_width": 370,
-        "label_background_color": "transparent",
-        "label_border_width": 0,
-        "text_size": 14,
-        "label_alpha": 1,
-        "picture_src": "his_000002_2",
-        "picture_alpha": 1
-
-      }
-    ]
-  }
-]
+{
+  "id": 2,
+  "lekcje": [
+    {
+      "id": 1,
+      "title": "Rozdział II. Złoty wiek",
+      "task": "",
+      "audio": "W tym rodziale zapoznasz się z historią Polski w latach 1506–1586, kiedy Rzeczpospolita osiągnęła szczyt potęgi terytorialnej, militarnej i gospodarczej. Nasz kraj budował dobrobyt płynący z eksportu zboża oraz przeżywał bezprecedensowy rozkwit kultury i nauki polskiego renesansu. W tym okresie powstały m.in. dzieła literacki Jana Kochanowskiego i naukowe Mikołaja Kopernika. Przewiń dalej palcem po slajdzie w od prawej do lewej, aby otworzyć kolejną lekcję.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 300,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "ROZDZIAŁ II. ZŁOTY WIEK",
+          "label_x": 0,
+          "label_y": 10,
+          "label_width": 620,
+          "label_border_width": 0,
+          "text_size": 24,
+          "text_underline": 1,
+          "label_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "Materiał podstawowy: 5. Czasy zygmuntowskie, 6. Tolerancja religijna w Polsce, 7. Gospodarka dawnej Polski, 8. Renesans w Polsce, 9. Unia lubelska, 10. Bezkrólewie i wolna elekcja, 11. Panowanie Stefana Batorego.",
+          "audio": "Materiał podstawowy obejmuje 7 tematów: Czasy zygmuntowskie, Tolerancja religijna w Polsce, Gospodarka dawnej Polski, Renesans w Polsce, Unia lubelska, Bezkrólewie i wolna elekcja, Panowanie Stefana Batorego.",
+          "label_x": 0,
+          "label_y": 70,
+          "label_width": 620,
+          "label_border_width": 0,
+          "text_size": 18,
+          "label_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "5. Czasy zygmuntowskie",
+      "task": "",
+      "audio": "",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 300,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "5. Czasy zygmuntowskie",
+          "label_x": 0,
+          "label_y": 50,
+          "label_width": 620,
+          "label_border_width": 0,
+          "text_size": 24,
+          "text_underline": 1,
+          "label_alpha": 1
+        },
+        {
+          "id": 1,
+          "text": "Okres panowania królów:\n‣ Zygmunta I Starego\n‣ Zygmunta II Augusta",
+          "label_x": 100,
+          "label_y": 100,
+          "label_width": 620,
+          "label_border_width": 0,
+          "text_size": 18,
+          "text_alignment": "left",
+          "text_underline": 0,
+          "label_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Okres złotego wieku Polski i Litwy",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 600,
+      "canvas_height": 350,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Złoty wiek Polski i Litwy obejmuje:",
+          "label_x": 10,
+          "label_y": 1,
+          "label_width": 590,
+          "label_border_width": 0,
+          "text_size": 16,
+          "label_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "Zygmunt I Stary",
+          "label_x": 0,
+          "label_y": 285,
+          "label_width": 140,
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1
+        },
+        {
+          "id": 3,
+          "text": "Zygmunt II August",
+          "label_x": 150,
+          "label_y": 285,
+          "label_width": 140,
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1
+        },
+        {
+          "id": 3,
+          "text": "Sarkofag króla\nna Wawelu",
+          "label_x": 300,
+          "label_y": 285,
+          "label_width": 320,
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "czasy zygmuntowskie",
+          "empty": "[. . . . .   . . . . . . . . . . . . .]",
+          "hint1": "[cz . . . zyg . . . . . . . . . .]",
+          "accepted_answers": [
+            "czasy zygmuntowskie"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 50,
+          "label_width": 290,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000001_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "od 1506",
+          "empty": "od [. . . .]",
+          "hint1": "od [15 . .]",
+          "accepted_answers": [
+            "1506"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 80,
+          "label_width": 290,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1
+        },
+        {
+          "id": 3,
+          "text": "do śmierci Stefana Batorego",
+          "empty": "do śmierci króla [. . . . . . .   . . . . . . . .]",
+          "hint1": "do śmierci króla [Ste . . . .  Bato . . . .]",
+          "accepted_answers": [
+            "Stefana Batorego",
+            "Stefan Batory"
+          ],
+          "status": 0,
+          "label_x": 300,
+          "label_y": 50,
+          "label_width": 320,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000001_2",
+          "picture_alpha": 1
+        },
+        {
+          "id": 4,
+          "text": "w 1586 r.",
+          "empty": "w [. . . .] r.",
+          "hint1": "w [15 . .] r.",
+          "accepted_answers": [
+            "1586"
+          ],
+          "status": 0,
+          "label_x": 300,
+          "label_y": 105,
+          "label_width": 320,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "",
+      "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 400,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
+          "audio": "W 1506 r. wielkim księciem litewskim, później królem Polski został Zygmunt I Stary. Okres jego rządów to początek Złotego Wieku dla Polski i Litwy. Za jego panowania państwo zyskało wewnętrzną stabilizację, bezpieczeństwo oraz potężny impuls cywilizacyjny dzięki wzorcom włoskiego renesansu przeszczepionym na Wawel z udziałem królowej Bony. Wzrastał eksport zboża, rozwijała się kultura oraz toleracja religijna.",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "Zwiększył dochody skarbu państwa.",
+          "audio": "Ta moneta to srebrny grosz Zygmunta I Starego wybity w 1535 roku w mennicy w Gdańsku. Na widocznym awersie znajduje się popiersie króla w koronie oraz łacińska legenda otokowa SIGIS I REX PO DO TOCI PR, oznaczająca Zygmunt I, król Polski, pan całych Prus.",
+          "empty": "Zwiększył [. . . . . . .] skarbu państwa.",
+          "hint1": "Zwiększył [doch . . .] skarbu państwa.",
+          "accepted_answers": [
+            "dochody",
+            "dochód",
+            "przychody",
+            "przychód",
+            "zysk",
+            "zyski"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 290,
+          "label_width": 250,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000002_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "Dobrał sobie mądrych doradców spośród senatorów, a nie szlachty.",
+          "audio": "Król Zygmunt I Stary uważał szlachtę za niedojrzałą do udziału w rządzeniu państwa i ją lekceważył.",
+          "empty": "Dobrał sobie [. . . . . . .   . . . . . . . .] spośród senatorów, a nie szlachty.",
+          "hint1": "Dobrał sobie [mąd . . . .   dora . . . .] spośród senatorów, a nie szlachty.",
+          "accepted_answers": [
+            "mądrych doradców",
+            "mądrzy doradcy"
+          ],
+          "status": 0,
+          "label_x": 250,
+          "label_y": 290,
+          "label_width": 370,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000002_2",
+          "picture_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "",
+      "audio": "W 1521 roku Polska i Zakon Krzyżacki zakończyły ostatnią wojnę polsko-krzyżacką i zawarły rozejm na 4 lata. Po upływie tego czasu wielki mistrz, nie uzyskując pomocy na ponowną wojnę z Polską, przekształcił państwo zakonne w świeckie księstwo zwane Prusami Książęcymi i uznał zależność od polskiego króla.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 400,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Lenno Polski za czasów króla Zygmunta I Starego.",
+          "audio": "Lenno Polski za czasów króla Zygmunta I Starego",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1,
+          "picture_src": "his_000003_0",
+          "picture_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "W 1525 roku",
+          "audio": "W którym roku władca Prus złożył Polsce przysięgę wierności?",
+          "empty": "W [____] roku",
+          "hint1": "W [15__] roku",
+          "accepted_answers": [
+            "1525"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 60,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000003_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "król Zygmunt I Stary\nprzyjął hołd pruski,",
+          "audio": "Jak nazywało się wydarzenie, podczas którego władca Prus złożył Polsce przysięgę wierności?",
+          "empty": "król Zygmunt I Stary\n[_______ ____ ______],",
+          "hint1": "król Zygmunt I Stary\n[przy___ ho__ pru___],",
+          "accepted_answers": [
+            "przyjął hołd pruski"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 88,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000003_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 3,
+          "text": "po którym Prusy Książęce stały się lennem Polski.",
+          "audio": "Władca Prus mógł sam rządzić w swoim kraju, ale musiał uznawać nad sobą władzę polskiego króla. W zamian za ochronę i prawo do zarządzania tymi ziemiami musiał być mu wierny oraz pomagać swoim wojskiem w razie wojny. Jak nazywa się państwo znajdujące się w takiej zależności od innego władcy?",
+          "empty": "po którym Prusy Książęce stały się ______ Polski.",
+          "hint1": "po którym Prusy Książęce stały się len___ Polski.",
+          "accepted_answers": [
+            "lennem",
+            "lenno"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 187,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000003_1",
+          "picture_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Okres Zygmunta I Starego",
+      "audio": "Za czasów króla Zygmunta I Starego Polska przejeła bardzo ważny teren w którym znajduje się obecna stolica Polski.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 400,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Przejęcie terytorialne Polski za czasów króla Zygmunta I Starego.",
+          "audio": "Za czasów króla Zygmunta I Starego Polska przejeła bardzo ważny teren w którym znajduje się obecna stolica Polski.",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1,
+          "picture_src": "his_000004_0",
+          "picture_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "W 1529 roku król Zygmunt I Stary",
+          "audio": "W którym roku odbyło się przejęcie terytorialne Polski dokonane przez króla Zygmunta I Starego?",
+          "empty": "W [____] roku król Zygmunt I Stary",
+          "hint1": "W [15__] roku król Zygmunt I Stary",
+          "accepted_answers": [
+            "1529"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 60,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000004_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "przyłączył Mazowsze do Polski.",
+          "audio": "Jak nazywa się teren i co z nim zrobił król Zygmunt I Stary?",
+          "empty": "[__________ ________].",
+          "hint1": "[przy______ Maz_____].",
+          "accepted_answers": [
+            "przyłączył Mazowsze",
+            "przyłączyć Mazowsze"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 137,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000004_1",
+          "picture_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "",
+      "audio": "W czasach króla Zygmunta I Starego potężne muzułmańskie imperium rządzone przez sułtana rozgromiło Węgrów i zbliżyło się bezpośrednio do granic Polski.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 400,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Bezpieczeństwo zapewnione na południu Polski przez króla Zygmunta I Starego.",
+          "audio": "W czasac",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1,
+          "picture_src": "his_000005_0",
+          "picture_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "W 1533 roku",
+          "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz kiedy to zrobił?",
+          "empty": "W [____] roku",
+          "hint1": "w [15__] roku",
+          "accepted_answers": [
+            "1533"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 65,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000005_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "zawarł pokój",
+          "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Napisz co zrobił?",
+          "empty": "[______ _____]",
+          "hint1": "[zaw___ pok__]",
+          "accepted_answers": [
+            "zawarł pokój",
+            "zawarzeć pokój"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 93,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000005_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 3,
+          "text": "z Imperium Osmańskim (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
+          "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Jaka była nazwa państwa z którym się porozumiał? Dzisiaj to państo nazywa się Turcja.",
+          "empty": "z [________ _________] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
+          "hint1": "z [Imp_____ Osma_____] (dzisiaj Turcja) i zapewnił na południu Polski spokój na 90 lat.",
+          "accepted_answers": [
+            "Imperium Osmańskim",
+            "Imperium Osmańskie"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 125,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 13,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000005_1",
+          "picture_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "",
+      "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 400,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "Najważniejsze informacje\no królu Zygmuncie I Starym",
+          "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "Zwiększył dochody skarbu państwa.",
+          "audio": "Ta moneta to srebrny grosz Zygmunta I Starego wybity w 1535 roku w mennicy w Gdańsku. Na widocznym awersie znajduje się popiersie króla w koronie oraz łacińska legenda otokowa SIGIS I REX PO DO TOCI PR, oznaczająca Zygmunt I, król Polski, pan całych Prus.",
+          "empty": "Zwiększył [. . . . . . .] skarbu państwa.",
+          "hint1": "Zwiększył [doch . . .] skarbu państwa.",
+          "accepted_answers": [
+            "dochody",
+            "dochód",
+            "przychody",
+            "przychód",
+            "zysk",
+            "zyski"
+          ],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 290,
+          "label_width": 250,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000002_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 2,
+          "text": "Dobrał sobie mądrych doradców spośród senatorów, a nie szlachty.",
+          "audio": "Król Zygmunt I Stary uważał szlachtę za niedojrzałą do udziału w rządzeniu państwa i ją lekceważył.",
+          "empty": "Dobrał sobie [. . . . . . .   . . . . . . . .] spośród senatorów, a nie szlachty.",
+          "hint1": "Dobrał sobie [mąd . . . .   dora . . . .] spośród senatorów, a nie szlachty.",
+          "accepted_answers": [
+            "mądrych doradców",
+            "mądrzy doradcy"
+          ],
+          "status": 0,
+          "label_x": 250,
+          "label_y": 290,
+          "label_width": 370,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "label_alpha": 1,
+          "picture_src": "his_000002_2",
+          "picture_alpha": 1
+        }
+      ]
+    }
+  ]
+}

@@ -17,13 +17,13 @@
         "res_filename": "bio_ne_6_884_2_2019_1",
         "podstawy":
         {
-          "database": "bio_lekcje.json",
+          "database": 1,
           "lekcje": [1,2,3,4,5],
           "test": []
         },
         "rozszerzenie":
         {
-          "database": "bio_lekcje.json",
+          "database": 1,
           "lekcje": [],
           "test": []
         }
@@ -36,13 +36,13 @@
         "res_filename": "bio_ne_6_884_2_2019_2",
         "podstawy":
         {
-          "database": "bio_lekcje.json",
+          "database": 1,
           "lekcje": [6,11,32,13,14,15,17,18,19,20,22,23,34,24,26,27,28],
           "test": []
         },
         "rozszerzenie":
         {
-          "database": "bio_lekcje.json",
+          "database": 1,
           "lekcje": [31,6,7,8,9,10,11,16,17,21,22,25],
           "test": []
         }
@@ -394,13 +394,13 @@
         "ulubiony": 0,
         "podstawy":
         {
-          "database": "his_lekcje.json",
+          "database": 2,
           "lekcje": [1,3,2,4,5,6,7],
           "test": []
         },
         "rozszerzenie":
         {
-          "database": "his_lekcje.json",
+          "database": 2,
           "lekcje": [],
           "test": []
         }
