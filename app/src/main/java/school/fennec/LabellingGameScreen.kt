@@ -287,11 +287,43 @@ fun loadAnswerProgressIconColor(context: Context): Color {
     }
 }
 
+fun loadAnswerProgressIconDiamondColor(context: Context): Color {
+    val defaultColor = Color(0xFFD100D1)
+    val jsonString = try {
+        context.assets.open("ustawienia.json").bufferedReader().use { it.readText() }
+    } catch (_: Exception) {
+        return defaultColor
+    }
+
+    return try {
+        val obj = JSONObject(jsonString)
+        val array = obj.optJSONArray("status") ?: return defaultColor
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            val colorStr = item.optString("answer_progress_icon_diamond_color", "").trim()
+            if (colorStr.isNotEmpty()) {
+                val hex = if (colorStr.startsWith("0x") || colorStr.startsWith("0X")) {
+                    "#" + colorStr.substring(2)
+                } else if (!colorStr.startsWith("#")) {
+                    "#$colorStr"
+                } else colorStr
+                try {
+                    return Color(android.graphics.Color.parseColor(hex))
+                } catch (_: Exception) {}
+            }
+        }
+        defaultColor
+    } catch (_: Exception) {
+        defaultColor
+    }
+}
+
 @Composable
 fun QuestionStatusCrown(
     status: Int,
     progressColor: Color,
     modifier: Modifier = Modifier,
+    diamondColor: Color = Color(0xFFD100D1),
     naturalColor: Color = LocalContentColor.current
 ) {
     val painter = painterResource(id = R.drawable.crown_24px)
@@ -303,6 +335,16 @@ fun QuestionStatusCrown(
     ) {
         val sx = size.width / 960f
         val sy = size.height / 960f
+        val diamondRadius = 61f
+
+        fun drawDiamond(cx: Float, cy: Float) {
+            drawOval(
+                color = diamondColor,
+                topLeft = Offset((cx - diamondRadius) * sx, (cy - diamondRadius) * sy),
+                size = Size(2f * diamondRadius * sx, 2f * diamondRadius * sy),
+                blendMode = BlendMode.SrcAtop
+            )
+        }
 
         if (status >= 5) {
             with(painter) {
@@ -319,6 +361,9 @@ fun QuestionStatusCrown(
                 close()
             }
             drawPath(path = fullInnerFillPath, color = progressColor)
+            drawDiamond(140f, 280f)
+            drawDiamond(480f, 140f)
+            drawDiamond(820f, 280f)
             return@Canvas
         }
 
@@ -336,7 +381,7 @@ fun QuestionStatusCrown(
                 close()
 
                 if (status >= 3) {
-                    // status >= 3: pierwszy od lewej trójkąt korony z kropką nad nim
+                    // status >= 3: pierwszy od lewej trójkąt korony z kołem nad nim
                     moveTo(0f, 0f)
                     lineTo(320f * sx, 0f)
                     lineTo(320f * sx, 360f * sy)
@@ -347,7 +392,7 @@ fun QuestionStatusCrown(
                 }
 
                 if (status >= 4) {
-                    // status >= 4: trzeci od lewej (prawy) trójkąt korony z kropką nad nim
+                    // status >= 4: trzeci od lewej (prawy) trójkąt korony z kołem nad nim
                     moveTo(640f * sx, 0f)
                     lineTo(960f * sx, 0f)
                     lineTo(960f * sx, 685f * sy)
@@ -383,6 +428,10 @@ fun QuestionStatusCrown(
                     }
                 }
                 drawPath(path = innerFillPath, color = progressColor)
+                drawDiamond(140f, 280f)
+                if (status >= 4) {
+                    drawDiamond(820f, 280f)
+                }
             }
         }
     }
@@ -1058,6 +1107,7 @@ fun LabellingGameScreen(
     val statusColors = remember { loadStatusColors(context) }
     val statusTextColors = remember { loadStatusTextColors(context) }
     val answerProgressIconColor = remember { loadAnswerProgressIconColor(context) }
+    val answerProgressIconDiamondColor = remember { loadAnswerProgressIconDiamondColor(context) }
     val answerTextColors = remember { loadAnswerTextColors(context) }
     val maxStatusValue = remember(answerTextColors) {
         answerTextColors.keys.maxOrNull() ?: 5
@@ -1799,7 +1849,8 @@ fun LabellingGameScreen(
                         key(q.id) {
                             QuestionStatusCrown(
                                 status = q.status,
-                                progressColor = answerProgressIconColor
+                                progressColor = answerProgressIconColor,
+                                diamondColor = answerProgressIconDiamondColor
                             )
                         }
                     }

@@ -24,6 +24,7 @@
       "value": 3,
       "box_background_color": "#ffc300",
       "answer_progress_icon_color": "#ffc300",
+      "answer_progress_icon_diamond_color": "#d100d1",
       "text_color": "#000000"
     }
   ],
