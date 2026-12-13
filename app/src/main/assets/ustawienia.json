@@ -2,12 +2,12 @@
   "status": [
     {
       "value": -1,
-      "box_background_color": "#6c757d",
+      "box_background_color": "#343a40",
       "text_color": "#ffffff"
     },
     {
       "value": 0,
-      "box_background_color": "transparent",
+      "box_background_color": "f8f9fa",
       "text_color": "#000000"
     },
     {
