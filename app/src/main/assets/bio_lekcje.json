@@ -36,7 +36,7 @@
         {
           "id": 3,
           "text": "3. Komórki zwierzęce nie mają ściany komórkowej",
-          "empty": "3. Komórki zwierzęce nie posiadają ...... ..........",
+          "empty": "3. Komórki zwierzęce nie posiadają .....__.........",
           "hint1": "3. Komórki zwierzęce nie posiadają ścia.. kom.......",
           "accepted_answers": [
             "ściany komórkowej"
@@ -82,7 +82,7 @@
         {
           "id": 1,
           "text": "ciało komórki",
-          "empty": "..... .......",
+          "empty": "....__......",
           "hint1": "cia..",
           "accepted_answers": [
             "ciało",
@@ -151,8 +151,8 @@
         {
           "id": 1,
           "text": "1. Tkanka mięśniowa ma zdolność do kurczenia się",
-          "empty": "1. Zdolność do  ......... ...",
-          "hint1": "1. Zdolność do  kur...... ...",
+          "empty": "1. Zdolność do  ........__..",
+          "hint1": "1. Zdolność do  kur.....__..",
           "accepted_answers": [
             "kurczenia się",
             "kurczenia"
@@ -238,7 +238,7 @@
         {
           "id": 1,
           "text": "poprzecznie prążkowana",
-          "empty": "........... ..........",
+          "empty": "..........__.........",
           "hint1": "pop........ prą.......",
           "accepted_answers": [
             "poprzecznie prążkowane",
@@ -404,8 +404,8 @@
         {
           "id": 1,
           "text": "Meduza",
-          "empty": "[ . . . . . . ]",
-          "hint1": "Me . . . .",
+          "empty": " ______ ",
+          "hint1": "Me____",
           "accepted_answers": [
             "meduza",
             "meduzy"
@@ -422,8 +422,8 @@
         {
           "id": 2,
           "text": "Polip",
-          "empty": "[ . . . . . ]",
-          "hint1": "Po . . .",
+          "empty": " _____ ",
+          "hint1": "Po___",
           "accepted_answers": [
             "polip",
             "polipa"
@@ -440,8 +440,8 @@
         {
           "id": 3,
           "text": "Wszystkie parzydełkowce są zwierzętami, które żyją wyłącznie w środowisku wodnym.",
-          "empty": "Wszystkie parzydełkowce są zwierzętami, które żyją wyłącznie w środowisku [ . . . . . . ]",
-          "hint1": "Wszystkie parzydełkowce są zwierzętami, które żyją wyłącznie w środowisku . . . . . .",
+          "empty": "Wszystkie parzydełkowce są zwierzętami, które żyją wyłącznie w środowisku  ______ ",
+          "hint1": "Wszystkie parzydełkowce są zwierzętami, które żyją wyłącznie w środowisku ______",
           "accepted_answers": [
             "wodnym",
             "wodzie",
@@ -476,7 +476,7 @@
           "id": 1,
           "text": "otwór\ngębowy",
           "empty": "",
-          "hint1": "ot . . .\ngę . . . .",
+          "hint1": "ot___\ngę____",
           "accepted_answers": [
             "otwór gębowy",
             "otwór gębowo-odbytowy",
@@ -509,7 +509,7 @@
           "id": 3,
           "text": "jama chłonąco-trawiąca",
           "empty": "",
-          "hint1": "ja . . chło . . . . -traw . . . .",
+          "hint1": "ja__ chło____ -traw____",
           "accepted_answers": [
             "jama chłonąco-trawiąca",
             "jama chłonąco trawiąca",
@@ -526,7 +526,7 @@
           "id": 4,
           "text": "warstwa wewnętrzna nabłonka",
           "empty": "",
-          "hint1": "war . . . . wew . . . . . . . nab . . . . .",
+          "hint1": "war____ wew_______ nab_____",
           "accepted_answers": [
             "warstwa wewnętrzna nabłonka",
             "wewnętrzny nabłonek",
@@ -544,7 +544,7 @@
           "id": 5,
           "text": "galaretowata substancja",
           "empty": "",
-          "hint1": "gala . . . . . . . . sub . . . . . . .",
+          "hint1": "gala________ sub_______",
           "accepted_answers": [
             "galaretowata substancja",
             "mezoglea"
@@ -560,7 +560,7 @@
           "id": 6,
           "text": "warstwa zewnętrzna nabłonka",
           "empty": "",
-          "hint1": "war . . . . zew . . . . . . . nab . . . . .",
+          "hint1": "war____ zew_______ nab_____",
           "accepted_answers": [
             "warstwa zewnętrzna nabłonka",
             "zewnętrzny nabłonek",
@@ -578,7 +578,7 @@
           "id": 7,
           "text": "stopa",
           "empty": "",
-          "hint1": "sto . .",
+          "hint1": "sto__",
           "accepted_answers": [
             "stopa"
           ],
@@ -610,7 +610,7 @@
           "id": 1,
           "text": "warstwa zewnętrzna nabłonka",
           "empty": "",
-          "hint1": "war . . . . zew . . . . . . . nab . . . . .",
+          "hint1": "war____ zew_______ nab_____",
           "accepted_answers": [
             "warstwa zewnętrzna nabłonka",
             "zewnętrzny nabłonek",
@@ -628,7 +628,7 @@
           "id": 2,
           "text": "galaretowata substancja",
           "empty": "",
-          "hint1": "gala . . . . . . . . sub . . . . . . .",
+          "hint1": "gala________ sub_______",
           "accepted_answers": [
             "galaretowata substancja",
             "mezoglea"
@@ -644,7 +644,7 @@
           "id": 3,
           "text": "jama chłonąco-trawiąca",
           "empty": "",
-          "hint1": "ja . . chło . . . .-traw . . . .",
+          "hint1": "ja__ chło____-traw____",
           "accepted_answers": [
             "jama chłonąco-trawiąca",
             "jama chłonąco trawiąca",
@@ -661,7 +661,7 @@
           "id": 4,
           "text": "warstwa wewnętrzna\nnabłonka",
           "empty": "",
-          "hint1": "war . . . . wew . . . . . . .\nnab . . . . .",
+          "hint1": "war____ wew_______\nnab_____",
           "accepted_answers": [
             "warstwa wewnętrzna nabłonka",
             "wewnętrzny nabłonek",
@@ -679,7 +679,7 @@
           "id": 5,
           "text": "ramiona",
           "empty": "",
-          "hint1": "ram . . . .",
+          "hint1": "ram____",
           "accepted_answers": [
             "ramiona",
             "ramię"
@@ -695,7 +695,7 @@
           "id": 6,
           "text": "otwór gębowy",
           "empty": "",
-          "hint1": "ot . . . gę . . . .",
+          "hint1": "ot___ gę____",
           "accepted_answers": [
             "otwór gębowy",
             "otwór gębowo-odbytowy",
@@ -782,8 +782,8 @@
           "id": 1,
           "text": "to zwierzęta z płaskimi ciałami.",
           "audio": "Jaki kształt ciała mają płazińce? Podpowiedź jest w samej nazwie.",
-          "empty": "to zwierzęta z [ . . . . . . . . ] ciałami.",
-          "hint1": "to zwierzęta z [ pła . . . . . ] ciałami.",
+          "empty": "to zwierzęta z  ________  ciałami.",
+          "hint1": "to zwierzęta z  pła_____  ciałami.",
           "accepted_answers": [
             "płaskimi",
             "płaskim",
@@ -801,8 +801,8 @@
           "id": 2,
           "text": "Tasiemce",
           "audio": "Ten płaziniec jest pasożytem mogącym żyć w jelicie cienkim człowiek i powodować choroby. Wpisz jego nazwę.",
-          "empty": "[ . . . . . . . . ]",
-          "hint1": "[Tas . . . . .]",
+          "empty": " ________ ",
+          "hint1": "Tas_____",
           "accepted_answers": [
             "tasiemce",
             "tasiemiec"
@@ -819,8 +819,8 @@
         {
           "id": 3,
           "text": "Wirki",
-          "empty": "[. . . . .]",
-          "hint1": "[Wi . . .]",
+          "empty": "_____",
+          "hint1": "Wi___",
           "accepted_answers": [
             "wirki",
             "wirek"
@@ -837,8 +837,8 @@
         {
           "id": 4,
           "text": "Wypławki",
-          "empty": "[ . . . . . . . . ]",
-          "hint1": "[Wyp . . . . .]",
+          "empty": " ________ ",
+          "hint1": "Wyp_____",
           "accepted_answers": [
             "wypławki",
             "wypłwek"
@@ -880,8 +880,8 @@
           "id": 1,
           "text": "główka",
           "audio": "Ta przednia część tasiemca umożliwia mu zaczepienie się w jelicie cienkim żywiciela ostatecznego, żeby nie został wydalonym z kałem żywiciela. Wpisz nazwę w polu odpowiedzi na samym dole.",
-          "empty": "[ . . . . . . ]",
-          "hint1": "gł . . . .",
+          "empty": " ______ ",
+          "hint1": "gł____",
           "accepted_answers": [
             "główka"
           ],
@@ -899,8 +899,8 @@
           "id": 2,
           "text": "szyjka",
           "audio": "Co znajduje się zaraz za główką tasiemca?",
-          "empty": "[ . . . . . . ]",
-          "hint1": "szy . . .",
+          "empty": " ______ ",
+          "hint1": "szy___",
           "accepted_answers": [
             "szyjka"
           ],
@@ -918,8 +918,8 @@
           "id": 3,
           "text": "człony",
           "audio": "W tej części znajdują się męskie i żeńskie organy rozrodcze, dzięki czemu jeden tasiemiec może się rozmnażać. A w tylnej części jest po kilkadziesiąt tysięcy jaj, co zwiększa szanse potomstwa na przetrwanie. Jaką nazwę ma ta część?",
-          "empty": "[ . . . . . ]",
-          "hint1": "czł . . .",
+          "empty": " _____ ",
+          "hint1": "czł___",
           "accepted_answers": [
             "człony"
           ],
@@ -937,8 +937,8 @@
           "id": 4,
           "text": "Ciało tasiemca pokrywa\nnabłonek, chroniąc go przed działaniem enzymów trawiennych w jelicie cienkim żywiciela.",
           "audio": "Co chroni ciało tasiemca przed działaniem enzymów trawiennych w jelicie cienkim żywiciela ostatecznego.",
-          "empty": "Ciało tasiemca pokrywa\n[. . . . . . . .], chroniąc go przed działaniem enzymów trawiennych w jelicie cienkim żywiciela.",
-          "hint1": "Ciało tasiemca pokrywa\n[nab . . . . .], chroniąc go przed działaniem enzymów trawiennych w jelicie cienkim żywiciela.",
+          "empty": "Ciało tasiemca pokrywa\n________, chroniąc go przed działaniem enzymów trawiennych w jelicie cienkim żywiciela.",
+          "hint1": "Ciało tasiemca pokrywa\nnab_____, chroniąc go przed działaniem enzymów trawiennych w jelicie cienkim żywiciela.",
           "accepted_answers": [
             "nabłonek"
           ],
@@ -1005,8 +1005,8 @@
           "id": 1,
           "text": "haczyki",
           "audio": "Podaj nazwę narządu czepnego, który występuje tylko u tasiemca uzbrojonego.",
-          "empty": "[. . . . . . .]",
-          "hint1": "[hac . . . .]",
+          "empty": "_______",
+          "hint1": "hac____",
           "accepted_answers": [
             "haczyki",
             "wieniec haczyków"
@@ -1025,8 +1025,8 @@
           "id": 2,
           "text": "przyssawki",
           "audio": "Podaj nazwę narządu czepnego, który występuje u obu tasiemców, uzbrojonego i nieuzbrojonego.",
-          "empty": "[. . . . . . . . . .]",
-          "hint1": "[przy . . . . . .]",
+          "empty": "__________",
+          "hint1": "przy______",
           "accepted_answers": [
             "przyssawki",
             "cztery przyssawki",
@@ -1073,8 +1073,8 @@
           "id": 1,
           "audio": "Podaj nazwę roli jaką pełni świnia w cyklu rozwojowym tasiemca uzbrojonego i krowa w cyklu rozwojowym tasiemca nieuzbrojonego.",
           "text": "Żywiciel\npośredni",
-          "empty": "[. . . . . . . .\n. . . . . . . .]",
-          "hint1": "[Żywi . . . .\npośr . . . .]",
+          "empty": "________\n________",
+          "hint1": "Żywi____\npośr____",
           "accepted_answers": [
             "żywiciel pośredni",
             "żywiciela pośredniego"
@@ -1100,8 +1100,8 @@
           "id": 2,
           "audio": "Podaj nazwę roli jaką pełni człowiek w cyklu rozwojowym tasiemca uzbrojonego i nieuzbrojonego.",
           "text": "Żywiciel\nostateczny",
-          "empty": "[. . . . . . . .\n. . . . . . . . . .]",
-          "hint1": "[Żywi . . . .\nosta . . . . . .]",
+          "empty": "________\n__________",
+          "hint1": "Żywi____\nosta______",
           "accepted_answers": [
             "żywiciel ostateczny",
             "żywiciela ostatecznego"
@@ -1149,8 +1149,8 @@
         {
           "id": 1,
           "text": "1. Człowiek zjada\nmięso zawierające\nwągry",
-          "empty": "1. Człowiek zjada\nmięso zawierające\n[. . . . .]",
-          "hint1": "1. Człowiek zjada\nmięso zawierające\n[wą . . .]",
+          "empty": "1. Człowiek zjada\nmięso zawierające\n_____",
+          "hint1": "1. Człowiek zjada\nmięso zawierające\nwą___",
           "accepted_answers": [
             "wągry"
           ],
@@ -1167,8 +1167,8 @@
         {
           "id": 2,
           "text": "2. W jelicie cienkim\nczłowieka rozwija\nsię dorosły\ntasiemiec",
-          "empty": "2. W jelicie cienkim\nczłowieka rozwija\nsię [. . . . . . .\n. . . . . . . . .]",
-          "hint1": "2. W jelicie cienkim\nczłowieka rozwija\nsię [dor . . . .\ntasi . . . . .]",
+          "empty": "2. W jelicie cienkim\nczłowieka rozwija\nsię _______\n_________",
+          "hint1": "2. W jelicie cienkim\nczłowieka rozwija\nsię dor____\ntasi_____",
           "accepted_answers": [
             "dorosły tasiemiec"
           ],
@@ -1185,8 +1185,8 @@
         {
           "id": 3,
           "text": "3. Najstarsze człony\ntasiemca z jajami odrywają się\ni z kałem trafiają do\nśrodowiska zewnętrznego",
-          "empty": "3. Najstarsze [. . . . . .\n. . . . . . . .  .  . . . . . .] odrywają się\ni z kałem trafiają do\nśrodowiska zewnętrznego",
-          "hint1": "3. Najstarsze [czł . . .\ntas . . . . .  z  jaj . . .] odrywają się\ni z kałem trafiają do środowiska zewnętrznego",
+          "empty": "3. Najstarsze ______\n________  _  ______ odrywają się\ni z kałem trafiają do\nśrodowiska zewnętrznego",
+          "hint1": "3. Najstarsze czł___\ntas_____  z  jaj___ odrywają się\ni z kałem trafiają do środowiska zewnętrznego",
           "accepted_answers": [
             "człony tasiemca z jajami"
           ],
@@ -1203,8 +1203,8 @@
         {
           "id": 4,
           "text": "4. Po zjedzeniu zakażonego kału przez świnię, w jej mięśniach rozwijają się wągry",
-          "empty": "4. Po zjedzeniu zakażonego kału przez świnię, w jej [. . . . . . . . .] rozwijają się wągry",
-          "hint1": "4. Po zjedzeniu zakażonego kału przez świnię, w jej [mięś . . . . .] rozwijają się wągry",
+          "empty": "4. Po zjedzeniu zakażonego kału przez świnię, w jej _________ rozwijają się wągry",
+          "hint1": "4. Po zjedzeniu zakażonego kału przez świnię, w jej mięś_____ rozwijają się wągry",
           "accepted_answers": [
             "mięśniach",
             "mięśniu"
@@ -1294,8 +1294,8 @@
           "id": 1,
           "text": "to zwierzęta o wydłużonym, nitkowatym ciele.",
           "audio": "Jaki kształt ciała mają nicienie. Podpowiedź jest w samej nazwie tych bezkręgowców.",
-          "empty": "to zwierzęta o wydłużonym,  [. . . . . . . . . .] ciele.",
-          "hint1": "to zwierzęta o wydłużonym,  [nitk . . . . . .] ciele.",
+          "empty": "to zwierzęta o wydłużonym,  __________ ciele.",
+          "hint1": "to zwierzęta o wydłużonym,  nitk______ ciele.",
           "accepted_answers": [
             "nitkowatym",
             "nitkowate"
@@ -1312,8 +1312,8 @@
           "id": 2,
           "text": "‣ Zarażenie następuje przez połknięcie jaj pasożyta, przeniesionych do ust na brudnych rękach lub przedmiotach.",
           "audio": "Co może znajdować się na brudnych rękach lub zabawkach przyniesionych z podwórka i po połknięciu prowadzić do zarażenia pasożytami?",
-          "empty": "‣ Zarażenie następuje przez połknięcie [. . .] pasożyta, przeniesionych do ust na brudnych rękach lub przedmiotach.",
-          "hint1": "‣ Zarażenie następuje przez połknięcie [j . .] pasożyta, przeniesionych do ust na brudnych rękach lub przedmiotach.",
+          "empty": "‣ Zarażenie następuje przez połknięcie ___ pasożyta, przeniesionych do ust na brudnych rękach lub przedmiotach.",
+          "hint1": "‣ Zarażenie następuje przez połknięcie j__ pasożyta, przeniesionych do ust na brudnych rękach lub przedmiotach.",
           "accepted_answers": [
             "jaj",
             "jaja",
@@ -1332,8 +1332,8 @@
           "id": 3,
           "text": "‣ Zarażenia unikniesz myjąc ręce i przyniesione z podwórza zabawki.",
           "audio": "Co należy zrobić z brudnymi rękoma i zabawkami po powrocie z podwórza?",
-          "empty": "‣ Zarażenia unikniesz [. . . . .] ręce i przyniesione z podwórza zabawki.",
-          "hint1": "‣ Zarażenia unikniesz [my . . .] ręce i przyniesione z podwórza zabawki.",
+          "empty": "‣ Zarażenia unikniesz _____ ręce i przyniesione z podwórza zabawki.",
+          "hint1": "‣ Zarażenia unikniesz my___ ręce i przyniesione z podwórza zabawki.",
           "accepted_answers": [
             "myjąc",
             "mycie",
@@ -1420,8 +1420,8 @@
           "id": 1,
           "text": "‣ wodnym,",
           "audio": "Jak się nazywa środowisko obejmujące zbiorniki słonych wód mórz i oceanów oraz słodkich wód rzek, jezior i stawów? W każdym z tych zbiorników mogą żyć nicienie. Jak można ogólnie nazwać to środowisko?",
-          "empty": "‣ [. . . . . .],",
-          "hint1": "‣ [wo . . . .],",
+          "empty": "‣ ______,",
+          "hint1": "‣ wo____,",
           "accepted_answers": [
             "wodnym",
             "wodnych",
@@ -1443,8 +1443,8 @@
           "id": 2,
           "text": "‣ lądowym.",
           "audio": "Jak można nazwać ogólnie środowisko obejmujące gleby, ściółkę leśną?",
-          "empty": "‣ [. . . . . . .].",
-          "hint1": "‣ [lądo . . .].",
+          "empty": "‣ _______.",
+          "hint1": "‣ lądo___.",
           "accepted_answers": [
             "lądowym",
             "lądowych",
@@ -1466,8 +1466,8 @@
           "id": 3,
           "text": "‣ roślin,",
           "audio": "Większość nicieni to groźne pasożyty, które mogą znacząco obniżyć plony rolników. Na zdjęciu widać ziemniaka ze zgnilizną wywołaną atakiem nicienia. Jak ogólnie można nazwać organizmy, które na przykład są uprawiane przez rolników.",
-          "empty": "‣ [. . . . . .],",
-          "hint1": "‣ [roś. . . .],",
+          "empty": "‣ ______,",
+          "hint1": "‣ roś____,",
           "accepted_answers": [
             "roślin",
             "rośliny"
@@ -1488,8 +1488,8 @@
           "id": 4,
           "text": "‣ zwierząt,",
           "audio": "Większość nicieni to groźne pasożyty, które mogą wywoływać groźne choroby u naszych ulubieńców. Na zdjęciu widać pieska zarażonego nicieniem z mocno powiększonym brzuszkiem. Jak ogólnie można nazwać organizmy, które na przykład można hodować w gospodarstwie lub trzymać w domu.",
-          "empty": "‣ [. . . . . . . .],",
-          "hint1": "‣ [zwie . . . .],",
+          "empty": "‣ ________,",
+          "hint1": "‣ zwie____,",
           "accepted_answers": [
             "zwierząt",
             "zwierzęta"
@@ -1535,8 +1535,8 @@
           "id": 1,
           "text": "Ciała nicieni są okryte grubym oskórkiem,",
           "audio": "Przypomnij, jak nazywa się zewnętrzna warstwa ciała nicieni i dzięki czemu jest ona odporna na uszkodzenia i działanie szkodlich substancji, np. enzymów trawiennych w jelitach.",
-          "empty": "Ciała nicieni są okryte [. . . . . .  . . . . . . . . .],",
-          "hint1": "Ciała nicieni są okryte [gr . . . .  osk . . . . . .],",
+          "empty": "Ciała nicieni są okryte ______  _________,",
+          "hint1": "Ciała nicieni są okryte gr____  osk______,",
           "accepted_answers": [
             "grubym oskórkiem",
             "grubymi oskórkami",
@@ -1570,8 +1570,8 @@
         {
           "id": 1,
           "text": "Cykl rozwojowy nicieni, w odróżnieniu od płazińców, zachodzi w organizmie jednego żywiciela.",
-          "empty": "Cykl rozwojowy nicieni, w odróżnieniu od płazińców, zachodzi w organizmie [. . . . . . .  . . . . . . . . .].",
-          "hint1": "Cykl rozwojowy nicieni, w odróżnieniu od płazińców, zachodzi w organizmie [jed . . . .  żywi . . . . .].",
+          "empty": "Cykl rozwojowy nicieni, w odróżnieniu od płazińców, zachodzi w organizmie _______  _________.",
+          "hint1": "Cykl rozwojowy nicieni, w odróżnieniu od płazińców, zachodzi w organizmie jed____  żywi_____.",
           "accepted_answers": [
             "jednego żywiciela",
             "jeden żywiciel"
@@ -1592,8 +1592,8 @@
         {
           "id": 2,
           "text": "1. Zakażenie: Niewidoczne gołym okiem jaja owsika z dłoni zostają przeniesione do jamy ustnej.",
-          "empty": "1. Zakażenie: Niewidoczne gołym okiem jaja owsika z [. . . . .] zostają przeniesione do jamy ustnej.",
-          "hint1": "1. Zakażenie: Niewidoczne gołym okiem jaja owsika z [dł . . .] zostają przeniesione do jamy ustnej.",
+          "empty": "1. Zakażenie: Niewidoczne gołym okiem jaja owsika z _____ zostają przeniesione do jamy ustnej.",
+          "hint1": "1. Zakażenie: Niewidoczne gołym okiem jaja owsika z dł___ zostają przeniesione do jamy ustnej.",
           "accepted_answers": [
             "połknięte",
             "połknąć",
@@ -1615,8 +1615,8 @@
         {
           "id": 3,
           "text": "2. Połknięte jaja wędrują w dół układu pokarmowego.",
-          "empty": "2. [. . . . . . . . .] jaja wędrują w dół układu pokarmowego.",
-          "hint1": "2. [Poł . . . . . .] jaja wędrują w dół układu pokarmowego.",
+          "empty": "2. _________ jaja wędrują w dół układu pokarmowego.",
+          "hint1": "2. Poł______ jaja wędrują w dół układu pokarmowego.",
           "accepted_answers": [
             "połknięte",
             "połknięcie",
@@ -1637,8 +1637,8 @@
         {
           "id": 4,
           "text": "3. W jelitach z larw rozwijają się dorosłe owsiki.",
-          "empty": "3. W [. . . . . . . .] z larw rozwijają się dorosłe owsiki.",
-          "hint1": "3. W [jel . . . . .] z larw rozwijają się dorosłe owsiki.",
+          "empty": "3. W ________ z larw rozwijają się dorosłe owsiki.",
+          "hint1": "3. W jel_____ z larw rozwijają się dorosłe owsiki.",
           "accepted_answers": [
             "jelitach",
             "jelicie",
@@ -1659,8 +1659,8 @@
         {
           "id": 5,
           "text": "4. Nocne składanie jaj przy odbycie wywołuje swędzenie, a drapanie przenosi je na dłonie.",
-          "empty": "4. Nocne składanie jaj przy odbycie wywołuje swędzenie, a [. . . . . . . .] przenosi je na dłonie.",
-          "hint1": "4. Nocne składanie jaj przy odbycie wywołuje swędzenie, a [dra . . . . .] przenosi je na dłonie.",
+          "empty": "4. Nocne składanie jaj przy odbycie wywołuje swędzenie, a ________ przenosi je na dłonie.",
+          "hint1": "4. Nocne składanie jaj przy odbycie wywołuje swędzenie, a dra_____ przenosi je na dłonie.",
           "accepted_answers": [
             "drapanie",
             "drapaniem",
@@ -1755,8 +1755,8 @@
           "id": 1,
           "text": "Większość pierścienic żyje w słonych wodach mórz i oceanów.",
           "audio": "Przypomnij jak można ogólnie nazwać wszystkie morza i oceany?",
-          "empty": "Większość pierścienic żyje w [. . . . . . .   . . . . . . . .] mórz i oceanów.",
-          "hint1": "Większość pierścienic żyje w [sło . . . .   wo . . . .] mórz i oceanów.",
+          "empty": "Większość pierścienic żyje w _______ ________ mórz i oceanów.",
+          "hint1": "Większość pierścienic żyje w sło____ wo____ mórz i oceanów.",
           "accepted_answers": [
             "słonych wodach",
             "słona woda",
@@ -1775,8 +1775,8 @@
           "id": 2,
           "text": "Występują również w słodkich wodach, np. w jeziorach i stawach.",
           "audio": "Przypomnij jak można ogólnie nazwać wszystkie rzeki, jeziora i stawy?",
-          "empty": "Występują również w [. . . . . . . .\n. . . . . . . .], np. w jeziorach i stawach.",
-          "hint1": "Występują również w [słod . . . .\nwo . . . . . .], np. w jeziorach i stawach.",
+          "empty": "Występują również w ________\n________, np. w jeziorach i stawach.",
+          "hint1": "Występują również w słod____\nwo______, np. w jeziorach i stawach.",
           "accepted_answers": [
             "słodkich wodach",
             "słodkie wody"
@@ -1794,8 +1794,8 @@
           "id": 3,
           "text": "Niektóre gatunki pierścienic żyją w wilgotnych środowiskach lądowych np. glebie i ściółce.",
           "audio": "Przypomnij jak można ogólnie nazwać środowisko, które obejmuje glebę i ściółkę?",
-          "empty": "Niektóre gatunki pierścienic żyją w wilgotnych środowiskach [. . . . . . . .] np. glebie i ściółce.",
-          "hint1": "Niektóre gatunki pierścienic żyją  w wilgotnych środowiskach [ląd . . . . .] np. glebie i ściółce.",
+          "empty": "Niektóre gatunki pierścienic żyją w wilgotnych środowiskach ________ np. glebie i ściółce.",
+          "hint1": "Niektóre gatunki pierścienic żyją  w wilgotnych środowiskach ląd_____ np. glebie i ściółce.",
           "accepted_answers": [
             "lądowych",
             "lądowym",
@@ -1850,8 +1850,8 @@
           "id": 1,
           "text": "mają wydłużony kształt",
           "audio": "Przypomnij sobie, jaki kształt ciała ma np. dżdżownica.",
-          "empty": "mają [. . . . . . . . .] kształt",
-          "hint1": "mają [wyd . . . . . .] kształt",
+          "empty": "mają _________ kształt",
+          "hint1": "mają wyd______ kształt",
           "accepted_answers": [
             "wydłużony",
             "wydłużone"
@@ -1869,8 +1869,8 @@
           "id": 2,
           "text": "‣ są podzielone na krótkie odcinki zwane pierścieniami lub segmentami.",
           "audio": "Na jakie krótkie odcinki podzielone jest ciało pierścienic? Podpowiedź znajdziesz w ich nazwie.",
-          "empty": "‣ są podzielone na krótkie odcinki zwane [. . . . . . . . . . . . .] lub segmentami.",
-          "hint1": "‣ są podzielone na krótkie odcinki zwane [pier . . . . . . . . .] lub segmentami.",
+          "empty": "‣ są podzielone na krótkie odcinki zwane _____________ lub segmentami.",
+          "hint1": "‣ są podzielone na krótkie odcinki zwane pier_________ lub segmentami.",
           "accepted_answers": [
             "pierścieniami",
             "pierścieniem",
@@ -1889,8 +1889,8 @@
           "id": 4,
           "text": "• oskórkiem",
           "audio": "To pełni przede wszystkim funkcję ochronną.",
-          "empty": "• [. . . . . . . . .],",
-          "hint1": "• [oskór . . . .],",
+          "empty": "• _________,",
+          "hint1": "• oskór____,",
           "accepted_answers": [
             "oskórkiem",
             "oskórek"
@@ -1907,8 +1907,8 @@
           "id": 5,
           "text": "• warstwą śluzu.",
           "audio": "To ułatwia dźdźownicy poruszanie się w glebie",
-          "empty": "• warstwą [. . . . .].",
-          "hint1": "• warstwą [śl . . .].",
+          "empty": "• warstwą _____.",
+          "hint1": "• warstwą śl___.",
           "accepted_answers": [
             "śluzu",
             "śluzem",
@@ -1935,8 +1935,8 @@
         {
           "id": 1,
           "text": "U niektórych pierścienic z pierwszych segmentów ciała powstaje głowa.",
-          "empty": "U niektórych pierścienic z pierwszych segmentów ciała powstaje [. . . . .].",
-          "hint1": "U niektórych pierścienic z pierwszych segmentów ciała powstaje [gł . . .].",
+          "empty": "U niektórych pierścienic z pierwszych segmentów ciała powstaje _____.",
+          "hint1": "U niektórych pierścienic z pierwszych segmentów ciała powstaje gł___.",
           "accepted_answers": [
             "głowa"
           ],
@@ -1954,8 +1954,8 @@
         {
           "id": 2,
           "text": "oczy",
-          "empty": "[. . . .]",
-          "hint1": "[o . . .]",
+          "empty": "____",
+          "hint1": "o___",
           "accepted_answers": [
             "oczy"
           ],
@@ -1972,8 +1972,8 @@
         {
           "id": 3,
           "text": "czułki",
-          "empty": "[. . . . . .]",
-          "hint1": "[czu . . .]",
+          "empty": "______",
+          "hint1": "czu___",
           "accepted_answers": [
             "czułki"
           ],
@@ -1990,8 +1990,8 @@
         {
           "id": 4,
           "text": "szczęki",
-          "empty": "[. . . . . . .]",
-          "hint1": "[szcz . . .] oraz",
+          "empty": "_______",
+          "hint1": "szcz___ oraz",
           "accepted_answers": [
             "szczęki"
           ],
@@ -2008,8 +2008,8 @@
         {
           "id": 5,
           "text": "wąsy",
-          "empty": "[. . . .]",
-          "hint1": "[w . . .]",
+          "empty": "____",
+          "hint1": "w___",
           "accepted_answers": [
             "wąsy"
           ],
@@ -2067,8 +2067,8 @@
           "id": 1,
           "text": "żyjąca w słonych wodach mórz i oceanów.",
           "audio": "Jakm można ogólnie nazwać środowisko mórz i oceanów?",
-          "empty": "żyjąca w [. . . . . . .   . . . . . .] mórz i oceanów.",
-          "hint1": "żyjąca w [sło . . . .   wo . . . .] mórz i oceanów.",
+          "empty": "żyjąca w _______ ______ mórz i oceanów.",
+          "hint1": "żyjąca w sło____ wo____ mórz i oceanów.",
           "accepted_answers": [
             "słonych wodach",
             "słone wody"
@@ -2085,8 +2085,8 @@
         {
           "id": 2,
           "text": "czułki",
-          "empty": "[. . . . . .]",
-          "hint1": "[czu . . .]",
+          "empty": "______",
+          "hint1": "czu___",
           "accepted_answers": [
             "czułki",
             "czułka"
@@ -2105,8 +2105,8 @@
         {
           "id": 3,
           "text": "oczy",
-          "empty": "[. . . .]",
-          "hint1": "[oc . .]",
+          "empty": "____",
+          "hint1": "oc__",
           "accepted_answers": [
             "oczy",
             "oko"
@@ -2125,8 +2125,8 @@
         {
           "id": 4,
           "text": "wąsy",
-          "empty": "[. . . .]",
-          "hint1": "[wą . .]",
+          "empty": "____",
+          "hint1": "wą__",
           "accepted_answers": [
             "wąsy",
             "wąski"
@@ -2184,8 +2184,8 @@
           "id": 1,
           "text": "‣ są pasożytami zewnętrznymi zwierząt kręgowych,",
           "audio": "Pijawki odzywiają się krwią zwierząt kręgowych. Nazwij jak można je w takim razie nazwać?",
-          "empty": "‣ są [. . . . . . . . . .  . . . . . . . . . . . .] zwierząt kręgowych,",
-          "hint1": "‣ są [paso . . . . . .  zewnęt . . . . . .] zwierząt kręgowych,",
+          "empty": "‣ są __________  ____________ zwierząt kręgowych,",
+          "hint1": "‣ są paso______  zewnęt______ zwierząt kręgowych,",
           "accepted_answers": [
             "pasożytami zewnętrznymi",
             "pasożyty zewnętrzne",
@@ -2205,8 +2205,8 @@
           "id": 2,
           "text": "‣ nie posiadają głowy",
           "audio": "Pijawka nie posiada tej części ciała, który posiada np. nereida.",
-          "empty": "‣ nie posiadająca [. . . . .]",
-          "hint1": "‣ nie posiadająca [gł . . .]",
+          "empty": "‣ nie posiadająca _____",
+          "hint1": "‣ nie posiadająca gł___",
           "accepted_answers": [
             "głowy",
             "głowa"
@@ -2224,8 +2224,8 @@
           "id": 3,
           "text": "• przyssawki,",
           "audio": "Wpisz jak się nazywa narząd pijawki pomagający w przyczepieniu się do skóry żywiciela",
-          "empty": "• [. . . . . . . . . .],",
-          "hint1": "• [przyss . . . .],",
+          "empty": "• __________,",
+          "hint1": "• przyss____,",
           "accepted_answers": [
             "przysswkom",
             "przyssawce",
@@ -2245,8 +2245,8 @@
           "id": 4,
           "text": "• ostre szczęki do nacinania skóry żywiciela.",
           "audio": "Wpisz jak się nazywa narząd pijawki służący do nacinania skóry żywiciela.",
-          "empty": "• [. . . . .   . . . . . . .] do nacinania skóry żywiciela.",
-          "hint1": "• [os . . .   szcz . . .] do nacinania skóry żywiciela.",
+          "empty": "• _____ _______ do nacinania skóry żywiciela.",
+          "hint1": "• os___ szcz___ do nacinania skóry żywiciela.",
           "accepted_answers": [
             "ostrym szczękom",
             "ostrej szczęce",
@@ -2292,8 +2292,8 @@
           "id": 1,
           "text": "Siodełko - ważne\npodczas rozmnażania\npłciowego",
           "audio": "Ta część ciała spełnia ważną rolę podczas rozmnażania płciowego",
-          "empty": "[. . . . . . . .] - ważne\npodczas rozmnażania\npłciowego",
-          "hint1": "[Siod . . . .] - ważne podczas\nrozmnażania\npłciowego",
+          "empty": "________ - ważne\npodczas rozmnażania\npłciowego",
+          "hint1": "Siod____ - ważne podczas\nrozmnażania\npłciowego",
           "accepted_answers": [
             "siodełko"
           ],
@@ -2311,8 +2311,8 @@
           "id": 2,
           "text": "Przód ciała, który może się\nzwężać, ułatwiając drążenie\nkorytarzy w glebie",
           "audio": "Ta część ciała ma możliwość zwężania się, co ułatwia drążenie korytarzy w glebie",
-          "empty": "[. . . . .   . . . . .], który może się\nzwężać, ułatwiając drążenie\nkorytarzy w glebie",
-          "hint1": "[Prz . .   cia . .], który może się\nzwężać, ułatwiając drążenie\nkorytarzy w glebie",
+          "empty": "_____ _____, który może się\nzwężać, ułatwiając drążenie\nkorytarzy w glebie",
+          "hint1": "Prz__ cia__, który może się\nzwężać, ułatwiając drążenie\nkorytarzy w glebie",
           "accepted_answers": [
             "Przód ciała"
           ],
@@ -2353,8 +2353,8 @@
         {
           "id": 1,
           "text": "Cienki oskórek",
-          "empty": "Cienki [. . . . . . .] pokryty",
-          "hint1": "Cienki [osk . . . .] pokryty",
+          "empty": "Cienki _______ pokryty",
+          "hint1": "Cienki osk____ pokryty",
           "accepted_answers": [
             "oskórek"
           ],
@@ -2369,8 +2369,8 @@
         {
           "id": 2,
           "text": "pokryty warstwą śluzu.",
-          "empty": "pokryty warstwą [. . . . .].",
-          "hint1": "pokryty warstwą [śl . . .].",
+          "empty": "pokryty warstwą _____.",
+          "hint1": "pokryty warstwą śl___.",
           "accepted_answers": [
             "śluzu",
             "śluz"
@@ -2386,8 +2386,8 @@
         {
           "id": 3,
           "text": "Pęki szczecinek, które\nułatwiają poruszanie się.",
-          "empty": "Pęki [. . . . . . . . . .], które\nułatwiają poruszanie się.",
-          "hint1": "Pęki [szcze . . . . .], które\nułatwiają poruszanie się.",
+          "empty": "Pęki __________, które\nułatwiają poruszanie się.",
+          "hint1": "Pęki szcze_____, które\nułatwiają poruszanie się.",
           "accepted_answers": [
             "szczecinek",
             "szczecinki",
@@ -2432,8 +2432,8 @@
         {
           "id": 1,
           "text": "U niektórych pierścienic z pierwszych segmentów ciała powstaje głowa.",
-          "empty": "U niektórych pierścienic z pierwszych segmentów ciała powstaje [. . . . .].",
-          "hint1": "U niektórych pierścienic z pierwszych segmentów ciała powstaje [gł . . .].",
+          "empty": "U niektórych pierścienic z pierwszych segmentów ciała powstaje _____.",
+          "hint1": "U niektórych pierścienic z pierwszych segmentów ciała powstaje gł___.",
           "accepted_answers": [
             "głowa",
             "głowy"
@@ -2519,8 +2519,8 @@
           "id": 1,
           "text": "to zwierzęta z płaskimi ciałami.",
           "audio": "Jaki kształt ciała mają płazińce? Podpowiedź jest w samej nazwie.",
-          "empty": "to zwierzęta z [ . . . . . . . . ] ciałami.",
-          "hint1": "to zwierzęta z [ pła . . . . . ] ciałami.",
+          "empty": "to zwierzęta z  ________  ciałami.",
+          "hint1": "to zwierzęta z  pła_____  ciałami.",
           "accepted_answers": [
             "płaskimi",
             "płaskim",
@@ -2538,8 +2538,8 @@
           "id": 2,
           "text": "Tasiemce",
           "audio": "Ten płaziniec jest pasożytem mogącym żyć w jelicie cienkim człowieka. Wpisz jego nazwę.",
-          "empty": "[ . . . . . . . . ]",
-          "hint1": "[Tas . . . . .]",
+          "empty": " ________ ",
+          "hint1": "Tas_____",
           "accepted_answers": [
             "tasiemce",
             "tasiemiec"
@@ -2557,8 +2557,8 @@
           "id": 3,
           "text": "Wypławki",
           "audio": "Ten drapieżny i padlinożerny płaziniec często pojawia się w domowych akwariach, przyniesiony nieświadomie z nowymi roślinkami. Może wtedy spowodować duże szkody w hodowli rybek. Wpisz jego nazwę.",
-          "empty": "[. . . . . . . .]",
-          "hint1": "[Wyp . . . . .]",
+          "empty": "________",
+          "hint1": "Wyp_____",
           "accepted_answers": [
             "Wypławki",
             "Wypławek"
@@ -2600,8 +2600,8 @@
           "id": 1,
           "text": "Nereida różnokolorowa żyje w słonych wodach mórz i oceanów.",
           "audio": "Ta kolorowa pierścienica żyje w słonych wodach mórz i oceanów. Wpis poniżej jej nazwę?",
-          "empty": "[. . . . . . .] różnokolorowa żyje w słonych wodach mórz i oceanów.",
-          "hint1": "[Ner . . . .] różnokolorowa żyje w słonych wodach mórz i oceanów.",
+          "empty": "_______ różnokolorowa żyje w słonych wodach mórz i oceanów.",
+          "hint1": "Ner____ różnokolorowa żyje w słonych wodach mórz i oceanów.",
           "accepted_answers": [
             "nereida",
             "nereidy"
@@ -2621,8 +2621,8 @@
           "id": 2,
           "text": "Pijawka lekarska żyje w słodkich wodach jezior i stawów.",
           "audio": "Jak nazywa się pierścienica, która jest wykorzystywana w leczeniu niektórych chorób człowieka?",
-          "empty": "[. . . . . . .] lekarska żyje w słodkich wodach jezior i stawów.",
-          "hint1": "[Pij . . . .] lekarska żyje w słodkich wodach jezior i stawów.",
+          "empty": "_______ lekarska żyje w słodkich wodach jezior i stawów.",
+          "hint1": "Pij____ lekarska żyje w słodkich wodach jezior i stawów.",
           "accepted_answers": [
             "pijawka",
             "pijawki"
@@ -2642,8 +2642,8 @@
           "id": 3,
           "text": "Dżdżownica ziemna jest najpopularniejszą pierścienicą lądową.",
           "audio": "Jak nazywa się najpopularniejsza pierścienica żyjąca w środowisku lądowym?",
-          "empty": "[. . . . . . . . . .] ziemna jest najpopularniejszą pierścienicą lądową.",
-          "hint1": "[Dżdż . . . . . .] ziemna jest najpopularniejszą pierścienicą lądową.",
+          "empty": "__________ ziemna jest najpopularniejszą pierścienicą lądową.",
+          "hint1": "Dżdż______ ziemna jest najpopularniejszą pierścienicą lądową.",
           "accepted_answers": [
             "dżdżownica",
             "dżdżownice"
