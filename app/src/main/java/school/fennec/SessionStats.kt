@@ -180,6 +180,13 @@ object SessionStatsTracker {
         val endProgress = session.progressProvider()
         val progressDelta = endProgress - session.startProgress
         val userNickname = loadUserNickname(appContext)
+        if (userNickname.isBlank() || !UserAccountKeyStore.hasUserKey(appContext)) {
+            Log.d(
+                REPORT_SYNC_TAG,
+                "Brak ustawionej ksywki lub klucza konta (tryb lokalny) dla session_id=${session.sessionId} — pomijam wysyłkę raportu.",
+            )
+            return null
+        }
 
         val entry = SessionStatEntry(
             sessionId = session.sessionId,

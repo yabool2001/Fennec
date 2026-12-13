@@ -315,9 +315,7 @@
           "audio": "Jak nazywało się wydarzenie, podczas którego władca Prus złożył Polsce przysięgę wierności?",
           "empty": "król Zygmunt I Stary\n[_______ ____ ______],",
           "hint1": "król Zygmunt I Stary\n[przy___ ho__ pru___],",
-          "accepted_answers": [
-            "przyjął hołd pruski"
-          ],
+          "accepted_answers": ["przyjął hołd pruski"],
           "status": 0,
           "label_x": 0,
           "label_y": 88,
@@ -476,10 +474,7 @@
           "audio": "Król Zygmunt I Stary nie był w stanie pomóc Węgrom podczas wojny z potężnym muzułmańskim imperium. Jednak był w stanie zapewnić Polsce bezpieczeństwo. Co zrobił?",
           "empty": "[______ _____]",
           "hint1": "[zaw___ pok__]",
-          "accepted_answers": [
-            "zawarł pokój",
-            "zawarzeć pokój"
-          ],
+          "accepted_answers": ["zawarł pokój","zawarzeć pokój"],
           "status": 0,
           "label_x": 0,
           "label_y": 93,
@@ -501,7 +496,7 @@
           "accepted_answers": ["Imperium Osmańskim","Imperium Osmańskie"],
           "status": 0,
           "label_x": 0,
-          "label_y": 125,
+          "label_y": 155,
           "label_width": 170,
           "label_background_color": "transparent",
           "label_border_width": 0,
@@ -588,6 +583,71 @@
           "text_size": 14,
           "text_alignment": "left",
           "label_alpha": 1
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "",
+      "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Był on bardzo dobrze wykształcony, biegle rozmawiał po łacinie, włosku i niemiecku. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+      "working_area_background_color": "#FFFFFF",
+      "canvas_width": 620,
+      "canvas_height": 300,
+      "descriptions": [
+        {
+          "id": 1,
+          "text": "W 1548 r. królem Polski został Zygmunt II August",
+          "audio": "W 1548 r. królem Polski został Zygmunt II August, syn Zygmunta I Starego i Królowej Bony. Był on bardzo dobrze wykształcony, biegle rozmawiał po łacinie, włosku i niemiecku. Doprowadził kraj do apogeum znaczenia geopolitycznego poprzez zawarcie unii lubelskiej (1569), przeprowadzenie reform oraz utrzymanie wewnętrznego pokoju religijnego.",
+          "status": 0,
+          "label_x": 0,
+          "label_y": 0,
+          "label_width": 620,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 15,
+          "label_alpha": 1,
+          "picture_src": "his_000007_0",
+          "picture_alpha": 1
+        }
+      ],
+      "answers": [
+        {
+          "id": 1,
+          "text": "W 1561 roku",
+          "audio": "Druga żona Zygmunta II Augusta została koronowana na królową. Wywołało to jednak skandal, ponieważ ich ślub zawarto w tajemnicy. Gdy małżeństwo wyszło na jaw, uznano je za mezalians godzący w powagę dynastii i państwa, dlatego próbowano je unieważnić. Król jednak postawił na swoim i nie uległ naciskom. Kto najbardziej i do końca żądał unieważnienia tego małżeństwa?",
+          "empty": "W [____] roku",
+          "hint1": "W [____] roku",
+          "accepted_answers": ["1561"],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 60,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000007_1",
+          "picture_alpha": 1
+        },
+        {
+          "id": 1,
+          "text": "podpisał układ o wcieleniu Inflant do Polski i Litwy.",
+          "audio": "Druga żona Zygmunta II Augusta została koronowana na królową. Wywołało to jednak skandal, ponieważ ich ślub zawarto w tajemnicy. Gdy małżeństwo wyszło na jaw, uznano je za mezalians godzący w powagę dynastii i państwa, dlatego próbowano je unieważnić. Król jednak postawił na swoim i nie uległ naciskom. Kto najbardziej i do końca żądał unieważnienia tego małżeństwa?",
+          "empty": "podpisał układ o [_________ _______] do Polski i Litwy.",
+          "hint1": "podpisał układ o [_________ _______] do Polski i Litwy.",
+          "accepted_answers": ["wcieleniu Inflant","wcielenie Inflant"],
+          "status": 0,
+          "label_x": 0,
+          "label_y": 90,
+          "label_width": 170,
+          "label_background_color": "transparent",
+          "label_border_width": 0,
+          "text_size": 14,
+          "text_alignment": "left",
+          "label_alpha": 1,
+          "picture_src": "his_000007_1",
+          "picture_alpha": 1
         }
       ]
     }

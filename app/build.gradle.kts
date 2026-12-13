@@ -25,10 +25,6 @@ val fennecApiUrl = localProperties.getProperty("FENNEC_API_URL")
     ?.takeIf { it.isNotEmpty() }
     ?: "https://fennec.school/api/raport"
 
-val fennecApiKey = localProperties.getProperty("FENNEC_API_KEY")
-    ?.trim()
-    ?: ""
-
 android {
     namespace = "school.fennec"
     compileSdk {
@@ -45,7 +41,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "FENNEC_API_URL", "\"${escapeForBuildConfigString(fennecApiUrl)}\"")
-        buildConfigField("String", "FENNEC_API_KEY", "\"${escapeForBuildConfigString(fennecApiKey)}\"")
     }
 
     buildTypes {

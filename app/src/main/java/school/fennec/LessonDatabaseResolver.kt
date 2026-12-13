@@ -162,6 +162,9 @@ object LessonDatabaseCatalog {
         return result
     }
 
+    fun getAllDatabaseMappings(context: Context): Map<Int, String> =
+        getOrScanMapping(context)
+
     fun resolveAssetFilename(context: Context, databaseId: Int): String? =
         getOrScanMapping(context)[databaseId]
 

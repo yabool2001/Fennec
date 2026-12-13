@@ -54,10 +54,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
@@ -117,6 +121,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        // Sprawdzenie aktualnego progresu po każdym uruchomieniu aplikacji i powrocie z tła
+        UserProgressSyncManager.triggerBackgroundSync(this)
+    }
+
     override fun onStop() {
         super.onStop()
         if (!isChangingConfigurations) {
@@ -142,8 +152,27 @@ enum class AppState {
 
 @Composable
 fun FennecApp(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     var currentState by AppGlobalState::currentState
-    
+    var isSyncingBeforeLesson by remember { mutableStateOf(false) }
+
+    fun openLabellingGameWithFreshProgress() {
+        if (isSyncingBeforeLesson) return
+        isSyncingBeforeLesson = true
+        coroutineScope.launch {
+            try {
+                // Szybkie sprawdzenie progresu na serwerze przed otwarciem lekcji (z limitem 1.2s dla trybu offline)
+                withTimeoutOrNull(1200.milliseconds) {
+                    UserProgressSyncManager.syncNow(context)
+                }
+            } finally {
+                isSyncingBeforeLesson = false
+                currentState = AppState.LABELLING_GAME
+            }
+        }
+    }
+
     // Obsługa sprzętowego/systemowego powrotu
     BackHandler(enabled = currentState != AppState.MAIN_SETUP) {
         currentState = when (currentState) {
@@ -175,7 +204,7 @@ fun FennecApp(modifier: Modifier = Modifier) {
         AppState.LEARNING_OPTIONS -> {
             LearningOptionsScreen(
                 onBackClicked = { currentState = AppState.MAIN_SETUP },
-                onStartGameClicked = { currentState = AppState.LABELLING_GAME },
+                onStartGameClicked = { openLabellingGameWithFreshProgress() },
                 modifier = modifier
             )
         }
@@ -193,7 +222,7 @@ fun FennecApp(modifier: Modifier = Modifier) {
                     AppGlobalState.selectedSubject = tb.subject
                     AppGlobalState.selectedTextbook = tb
                     AppGlobalState.selectedChapter = ch
-                    currentState = AppState.LABELLING_GAME
+                    openLabellingGameWithFreshProgress()
                 },
                 onBackClicked = { currentState = AppState.MAIN_SETUP },
                 modifier = modifier
@@ -687,6 +716,8 @@ fun resetChapterProgress(
     val file = File(context.filesDir, resolvedDb.assetFilename)
     val filterIds = lessonIdsToReset.toSet()
 
+    val resetLessonQuestions = mutableMapOf<Int, List<Int>>()
+
     synchronized(lessonFileLock) {
         try {
             val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(
@@ -712,17 +743,22 @@ fun resetChapterProgress(
                 }
 
                 val qArray = lessonObj.optJSONArray("questions") ?: lessonObj.optJSONArray("answers")
+                val resetQIdsForLesson = mutableListOf<Int>()
                 if (qArray != null) {
                     for (j in 0 until qArray.length()) {
                         val qObj = qArray.optJSONObject(j) ?: continue
                         val qId = qObj.optInt("id", j + 1)
                         val st = if (shouldResetLesson) {
+                            resetQIdsForLesson.add(qId)
                             0
                         } else {
                             savedStatuses[Pair(lId, qId)] ?: qObj.optInt("status", 0)
                         }
                         qObj.put("status", st)
                     }
+                }
+                if (shouldResetLesson) {
+                    resetLessonQuestions[lId] = resetQIdsForLesson
                 }
             }
 
@@ -734,6 +770,15 @@ fun resetChapterProgress(
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    if (resetLessonQuestions.isNotEmpty()) {
+        UserProgressSyncStore.recordChapterResetMutations(
+            context = context,
+            databaseId = normalizedDbId,
+            resetLessonQuestions = resetLessonQuestions,
+        )
+        UserProgressSyncManager.notifyLocalProgressMutated(context)
     }
 }
 
@@ -924,8 +969,13 @@ fun FavoritesScreen(
 ) {
     val context = LocalContext.current
     var refreshKey by remember { mutableIntStateOf(0) }
+    val syncDataVersion = UserProgressSyncManager.localDataVersion
 
-    val favoriteItems = remember(refreshKey) {
+    LaunchedEffect(Unit) {
+        UserProgressSyncManager.syncNow(context)
+    }
+
+    val favoriteItems = remember(refreshKey, syncDataVersion) {
         val allTextbooks = loadAllTextbooks(context)
         val list = mutableListOf<FavoriteItemData>()
         for (tb in allTextbooks) {

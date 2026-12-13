@@ -1,7 +1,6 @@
 package school.fennec
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -38,21 +37,13 @@ class SessionStatsTest {
     }
 
     @Test
-    fun validateApiKey_requiresExactly25NonWhitespaceChars() {
-        assertNotNull(validateApiKey(""))
-        assertNotNull(validateApiKey("123456789012345678901234")) // 24 chars
-        assertNotNull(validateApiKey("12345678901234567890123456")) // 26 chars
-        assertNotNull(validateApiKey("12345 7890123456789012345")) // contains space
-        assertNull(validateApiKey("AbC123!@#\$%^&*()_-+=12345")) // 25 chars with specials
-        assertEquals("*************************", maskApiKey(API_KEY_REQUIRED_LENGTH))
-    }
-
-    @Test
     fun classifyHttpStatusCode_handlesSuccessPermanentAndTemporary() {
         assertEquals(ReportHttpOutcome.SUCCESS, classifyHttpStatusCode(200))
         assertEquals(ReportHttpOutcome.SUCCESS, classifyHttpStatusCode(201))
         assertEquals(ReportHttpOutcome.PERMANENT_ERROR, classifyHttpStatusCode(400))
         assertEquals(ReportHttpOutcome.PERMANENT_ERROR, classifyHttpStatusCode(401))
+        assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(408))
+        assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(429))
         assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(500))
         assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(502))
         assertEquals(ReportHttpOutcome.TEMPORARY_ERROR, classifyHttpStatusCode(503))

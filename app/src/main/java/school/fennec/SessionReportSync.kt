@@ -2,7 +2,6 @@ package school.fennec
 
 import android.content.Context
 import android.util.Log
-import androidx.core.content.edit
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
@@ -22,7 +21,6 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 const val REPORT_SYNC_TAG = "FennecReportSync"
-const val API_KEY_REQUIRED_LENGTH = 25
 
 private const val DEFAULT_API_URL = "https://fennec.school/api/raport"
 private const val HTTP_TIMEOUT_SECONDS = 15L
@@ -32,8 +30,7 @@ private const val BACKOFF_DELAY_SECONDS = 15L
 private const val KEY_REPORT_JSON = "report_json"
 private const val KEY_SESSION_ID = "session_id"
 
-private const val API_PREFS_NAME = "fennec_api_prefs"
-private const val PREF_API_KEY = "api_key"
+private const val LEGACY_API_PREFS_NAME = "fennec_api_prefs"
 
 enum class ReportHttpOutcome {
     SUCCESS,
@@ -49,57 +46,15 @@ fun classifyHttpStatusCode(statusCode: Int): ReportHttpOutcome = when {
     else -> ReportHttpOutcome.TEMPORARY_ERROR
 }
 
-fun validateApiKey(rawInput: String): String? {
-    val cleaned = rawInput.trim()
-    return when {
-        cleaned.isEmpty() -> "Wpisz klucz API."
-        cleaned.any { it.isWhitespace() } -> "Klucz API nie może zawierać białych znaków."
-        cleaned.length != API_KEY_REQUIRED_LENGTH ->
-            "Klucz API musi mieć dokładnie $API_KEY_REQUIRED_LENGTH znaków (obecnie: ${cleaned.length})."
-        else -> null
-    }
-}
-
-fun maskApiKey(length: Int = API_KEY_REQUIRED_LENGTH): String =
-    "*".repeat(length.coerceAtLeast(1))
-
-fun loadSavedMenuApiKey(context: Context): String {
-    return try {
-        val prefs = context.applicationContext.getSharedPreferences(API_PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.getString(PREF_API_KEY, "")?.trim().orEmpty()
+/**
+ * Usuwa pozostałości wycofanego klucza raportowego API_KEY z lokalnych SharedPreferences.
+ */
+fun purgeLegacyApiKeyPrefs(context: Context) {
+    try {
+        context.applicationContext.deleteSharedPreferences(LEGACY_API_PREFS_NAME)
     } catch (_: Exception) {
-        ""
+        // Brak pliku lub starsze środowisko testowe — bezpiecznie ignorujemy.
     }
-}
-
-fun saveMenuApiKey(context: Context, apiKey: String) {
-    try {
-        val prefs = context.applicationContext.getSharedPreferences(API_PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit {
-            putString(PREF_API_KEY, apiKey.trim())
-        }
-    } catch (e: Exception) {
-        Log.e(REPORT_SYNC_TAG, "Nie udało się zapisać klucza API: ${e.message}")
-    }
-}
-
-fun clearMenuApiKey(context: Context) {
-    try {
-        val prefs = context.applicationContext.getSharedPreferences(API_PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit {
-            remove(PREF_API_KEY)
-        }
-    } catch (e: Exception) {
-        Log.e(REPORT_SYNC_TAG, "Nie udało się usunąć klucza API: ${e.message}")
-    }
-}
-
-fun resolveEffectiveApiKey(context: Context): String {
-    val menuKey = loadSavedMenuApiKey(context)
-    if (menuKey.length == API_KEY_REQUIRED_LENGTH) {
-        return menuKey
-    }
-    return BuildConfig.FENNEC_API_KEY.trim()
 }
 
 fun resolveEffectiveApiUrl(): String =
@@ -109,6 +64,20 @@ object SessionReportScheduler {
     fun enqueueReport(context: Context, entry: SessionStatEntry) {
         try {
             val appContext = context.applicationContext
+            purgeLegacyApiKeyPrefs(appContext)
+
+            if (
+                entry.userNickname.isBlank() ||
+                loadUserNickname(appContext).isBlank() ||
+                !UserAccountKeyStore.hasUserKey(appContext)
+            ) {
+                Log.d(
+                    REPORT_SYNC_TAG,
+                    "Tryb lokalny (brak zarejestrowanej ksywki lub user_key) — nie kolejkuję raportu session_id=${entry.sessionId}.",
+                )
+                return
+            }
+
             val jsonPayload = entry.toJsonObject().toString()
             val uniqueWorkName = "fennec_report_${entry.sessionId}"
 
@@ -140,10 +109,21 @@ object SessionReportScheduler {
 
             Log.i(
                 REPORT_SYNC_TAG,
-                "Zakolejkowano raport session_id=${entry.sessionId} (czas=${entry.czas} min, progres=${entry.progres}%, zmiana=${entry.zmiana}%) -> ${resolveEffectiveApiUrl()}"
+                "Zakolejkowano raport session_id=${entry.sessionId} (czas=${entry.czas} min, progres=${entry.progres}%, zmiana=${entry.zmiana}%) -> ${resolveEffectiveApiUrl()}",
             )
         } catch (e: Exception) {
-            Log.e(REPORT_SYNC_TAG, "Nie udało się zakolejkować raportu session_id=${entry.sessionId}: ${e.message}")
+            Log.e(
+                REPORT_SYNC_TAG,
+                "Nie udało się zakolejkować raportu session_id=${entry.sessionId}: ${e.message}",
+            )
+        }
+    }
+
+    fun cancelPendingReports(context: Context) {
+        try {
+            WorkManager.getInstance(context.applicationContext).cancelAllWorkByTag(REPORT_SYNC_TAG)
+        } catch (e: Exception) {
+            Log.e(REPORT_SYNC_TAG, "Nie udało się anulować oczekujących raportów: ${e.message}")
         }
     }
 }
@@ -154,19 +134,32 @@ class SessionReportWorker(
 ) : CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        purgeLegacyApiKeyPrefs(applicationContext)
+
         val sessionId = inputData.getLong(KEY_SESSION_ID, -1L)
         val jsonPayload = inputData.getString(KEY_REPORT_JSON)
 
         if (jsonPayload.isNullOrBlank()) {
-            Log.e(REPORT_SYNC_TAG, "Brak danych JSON w InputData dla session_id=$sessionId — anuluję zadanie.")
+            Log.e(
+                REPORT_SYNC_TAG,
+                "Brak danych JSON w InputData dla session_id=$sessionId — anuluję zadanie.",
+            )
             return@withContext Result.failure()
         }
 
-        val apiKey = resolveEffectiveApiKey(applicationContext)
-        if (apiKey.isBlank()) {
-            Log.e(
+        if (loadUserNickname(applicationContext).isBlank()) {
+            Log.i(
                 REPORT_SYNC_TAG,
-                "Brak skonfigurowanego API_KEY (ani w Menu, ani w local.properties) dla session_id=$sessionId — nie wysyłam."
+                "Brak ustawionej ksywki na urządzeniu (tryb lokalny) — pomijam wysyłkę session_id=$sessionId.",
+            )
+            return@withContext Result.failure()
+        }
+
+        val userKey = UserAccountKeyStore.loadUserKey(applicationContext)
+        if (userKey.isNullOrBlank()) {
+            Log.w(
+                REPORT_SYNC_TAG,
+                "Brak klucza konta user_key w Android Keystore dla session_id=$sessionId — pomijam wysyłkę.",
             )
             return@withContext Result.failure()
         }
@@ -176,7 +169,7 @@ class SessionReportWorker(
 
         Log.i(
             REPORT_SYNC_TAG,
-            "Wysyłanie raportu session_id=$sessionId (próba $attemptNumber/$MAX_RETRY_ATTEMPTS) na $endpointUrl"
+            "Wysyłanie raportu session_id=$sessionId (próba $attemptNumber/$MAX_RETRY_ATTEMPTS) na $endpointUrl",
         )
 
         val requestBody = jsonPayload
@@ -186,7 +179,8 @@ class SessionReportWorker(
         val request = Request.Builder()
             .url(endpointUrl)
             .header("Content-Type", "application/json; charset=UTF-8")
-            .header("Authorization", "Bearer $apiKey")
+            .header(HEADER_USER_KEY, userKey)
+            .header("Authorization", "Bearer $userKey")
             .post(requestBody)
             .build()
 
@@ -199,14 +193,14 @@ class SessionReportWorker(
                     ReportHttpOutcome.SUCCESS -> {
                         Log.i(
                             REPORT_SYNC_TAG,
-                            "Sukces wysyłki session_id=$sessionId (HTTP $statusCode): $responseBody"
+                            "Sukces wysyłki session_id=$sessionId (HTTP $statusCode): $responseBody",
                         )
                         Result.success()
                     }
                     ReportHttpOutcome.PERMANENT_ERROR -> {
                         Log.e(
                             REPORT_SYNC_TAG,
-                            "Błąd trwały przy wysyłce session_id=$sessionId (HTTP $statusCode) — nie ponawiam. Odpowiedź serwera: $responseBody"
+                            "Błąd trwały przy wysyłce session_id=$sessionId (HTTP $statusCode) — nie ponawiam. Odpowiedź serwera: $responseBody",
                         )
                         Result.failure()
                     }
@@ -214,13 +208,13 @@ class SessionReportWorker(
                         if (runAttemptCount < MAX_RETRY_ATTEMPTS) {
                             Log.w(
                                 REPORT_SYNC_TAG,
-                                "Błąd tymczasowy serwera dla session_id=$sessionId (HTTP $statusCode, próba $attemptNumber/$MAX_RETRY_ATTEMPTS) — ponowię. Odpowiedź: $responseBody"
+                                "Błąd tymczasowy serwera dla session_id=$sessionId (HTTP $statusCode, próba $attemptNumber/$MAX_RETRY_ATTEMPTS) — ponowię. Odpowiedź: $responseBody",
                             )
                             Result.retry()
                         } else {
                             Log.e(
                                 REPORT_SYNC_TAG,
-                                "Przekroczono limit prób ($MAX_RETRY_ATTEMPTS) dla session_id=$sessionId (HTTP $statusCode). Odpowiedź: $responseBody"
+                                "Przekroczono limit prób ($MAX_RETRY_ATTEMPTS) dla session_id=$sessionId (HTTP $statusCode). Odpowiedź: $responseBody",
                             )
                             Result.failure()
                         }
@@ -231,20 +225,20 @@ class SessionReportWorker(
             if (runAttemptCount < MAX_RETRY_ATTEMPTS) {
                 Log.w(
                     REPORT_SYNC_TAG,
-                    "Błąd sieciowy/timeout dla session_id=$sessionId (próba $attemptNumber/$MAX_RETRY_ATTEMPTS): ${e.message} — ponowię automatycznie."
+                    "Błąd sieciowy/timeout dla session_id=$sessionId (próba $attemptNumber/$MAX_RETRY_ATTEMPTS): ${e.message} — ponowię automatycznie.",
                 )
                 Result.retry()
             } else {
                 Log.e(
                     REPORT_SYNC_TAG,
-                    "Przekroczono limit prób ($MAX_RETRY_ATTEMPTS) po błędzie sieciowym dla session_id=$sessionId: ${e.message}"
+                    "Przekroczono limit prób ($MAX_RETRY_ATTEMPTS) po błędzie sieciowym dla session_id=$sessionId: ${e.message}",
                 )
                 Result.failure()
             }
         } catch (e: Exception) {
             Log.e(
                 REPORT_SYNC_TAG,
-                "Nieoczekiwany błąd wysyłki session_id=$sessionId: ${e.message}"
+                "Nieoczekiwany błąd wysyłki session_id=$sessionId: ${e.message}",
             )
             Result.failure()
         }

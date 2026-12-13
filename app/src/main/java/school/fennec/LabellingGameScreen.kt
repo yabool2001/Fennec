@@ -1009,6 +1009,14 @@ fun saveQuestionStatus(
     updateLessonDatabaseFile(context, databaseId) { savedStatuses, _ ->
         savedStatuses[Pair(lessonId, questionId)] = newStatus
     }
+    UserProgressSyncStore.recordQuestionStatusMutation(
+        context = context,
+        databaseId = databaseId,
+        lessonId = lessonId,
+        questionId = questionId,
+        newStatus = newStatus,
+    )
+    UserProgressSyncManager.notifyLocalProgressMutated(context)
 }
 
 fun saveLessonLastVisitEndTime(
@@ -1019,6 +1027,96 @@ fun saveLessonLastVisitEndTime(
 ) {
     updateLessonDatabaseFile(context, databaseId) { _, savedLastVisitEndTimes ->
         savedLastVisitEndTimes[lessonId] = lastVisitEndTimeUtc
+    }
+    UserProgressSyncStore.recordLessonLastVisitMutation(
+        context = context,
+        databaseId = databaseId,
+        lessonId = lessonId,
+        lastVisitEndTimeUtc = lastVisitEndTimeUtc,
+    )
+    UserProgressSyncManager.notifyLocalProgressMutated(context)
+}
+
+internal fun applySyncedLessonProgressToDatabaseFile(
+    context: Context,
+    databaseId: Int,
+    questionStatusUpdates: Map<Pair<Int, Int>, Int>,
+    lessonLastVisitUpdates: Map<Int, String?>,
+): Boolean {
+    if (questionStatusUpdates.isEmpty() && lessonLastVisitUpdates.isEmpty()) return false
+    val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
+    val resolvedDb = LessonDatabaseCatalog.openLessonDatabaseFromAssets(context, normalizedDbId)
+        ?: return false
+    val file = File(context.filesDir, resolvedDb.assetFilename)
+
+    synchronized(lessonFileLock) {
+        return try {
+            val (savedStatuses, savedLastVisitEndTimes) = readSavedLessonProgress(
+                file = file,
+                expectedDatabaseId = normalizedDbId,
+            )
+            var changed = false
+
+            for ((lessonQuestion, targetStatus) in questionStatusUpdates) {
+                val previous = savedStatuses[lessonQuestion]
+                if (previous != targetStatus) {
+                    savedStatuses[lessonQuestion] = targetStatus
+                    changed = true
+                }
+            }
+
+            for ((lessonId, targetEndTime) in lessonLastVisitUpdates) {
+                val cleanTarget = targetEndTime?.trim()?.takeIf { it.isNotEmpty() }
+                val previous = savedLastVisitEndTimes[lessonId]
+                if (cleanTarget == null) {
+                    if (previous != null) {
+                        savedLastVisitEndTimes.remove(lessonId)
+                        changed = true
+                    }
+                } else if (previous != cleanTarget) {
+                    savedLastVisitEndTimes[lessonId] = cleanTarget
+                    changed = true
+                }
+            }
+
+            if (!changed && file.exists()) {
+                return false
+            }
+
+            val jsonArray = resolvedDb.lessonsArray
+            for (i in 0 until jsonArray.length()) {
+                val lessonObj = jsonArray.optJSONObject(i) ?: continue
+                val lId = lessonObj.optInt("id", i + 1)
+
+                val savedEndTime = savedLastVisitEndTimes[lId]
+                if (!savedEndTime.isNullOrEmpty()) {
+                    lessonObj.put(LAST_VISIT_END_TIME_KEY, savedEndTime)
+                } else {
+                    lessonObj.remove(LAST_VISIT_END_TIME_KEY)
+                }
+
+                val questionsArray = lessonObj.optJSONArray("questions")
+                    ?: lessonObj.optJSONArray("answers")
+                if (questionsArray != null) {
+                    for (j in 0 until questionsArray.length()) {
+                        val qObj = questionsArray.optJSONObject(j) ?: continue
+                        val qId = qObj.optInt("id", j + 1)
+                        val st = savedStatuses[Pair(lId, qId)] ?: qObj.optInt("status", 0)
+                        qObj.put("status", st)
+                    }
+                }
+            }
+
+            val rootToSave = resolvedDb.rootJsonObject ?: JSONObject().apply {
+                put("id", normalizedDbId)
+                put(LESSON_ARRAY_KEY, jsonArray)
+            }
+            writeLessonFileAtomically(file, rootToSave.toString(2))
+            changed
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
+        }
     }
 }
 
@@ -1213,9 +1311,65 @@ fun LabellingGameScreen(
     var guessedItems by remember(currentLesson) { mutableStateOf(knownItemIds) }
     var lastGuessedItem by remember(currentLesson) { mutableStateOf<Int?>(null) }
     var pulseTrigger by remember(currentLesson) { mutableIntStateOf(0) }
-    var statusRevision by remember(currentLesson) { mutableIntStateOf(0) }
+    var statusRevision by remember(databaseId) { mutableIntStateOf(0) }
     var inputText by rememberSaveable(currentLesson?.id) { mutableStateOf("") }
     var hintLevel by rememberSaveable(currentLesson?.id) { mutableIntStateOf(0) } // 0: empty, 1: hint1, 2: text
+
+    // Odczytanie statusRevision w głównym zakresie wymusza odświeżenie kafelków lekcji, koron i blokady pola po zdalnej synchronizacji
+    @Suppress("UNUSED_EXPRESSION")
+    statusRevision
+
+    val syncDataVersion = UserProgressSyncManager.localDataVersion
+    LaunchedEffect(syncDataVersion, databaseId) {
+        if (syncDataVersion <= 0) return@LaunchedEffect
+        val normalizedDbId = if (databaseId > 0) databaseId else DEFAULT_LESSON_DATABASE_ID
+        val assetFilename = LessonDatabaseCatalog.resolveAssetFilename(context, normalizedDbId)
+            ?: return@LaunchedEffect
+        val savedFile = File(context.filesDir, assetFilename)
+        val (savedStatuses, savedLastVisits) = synchronized(lessonFileLock) {
+            readSavedLessonProgress(savedFile, expectedDatabaseId = normalizedDbId)
+        }
+
+        var anyMemoryChanged = false
+        val changedQuestionIdsInActiveLesson = mutableSetOf<Int>()
+        val activeLessonId = currentLesson?.id
+
+        for (lesson in rawLessons) {
+            val newEndTime = savedLastVisits[lesson.id]
+            if (lesson.lastVisitEndTime != newEndTime) {
+                lesson.lastVisitEndTime = newEndTime
+                anyMemoryChanged = true
+            }
+            for (q in lesson.questions) {
+                val diskStatus = savedStatuses[Pair(lesson.id, q.id)] ?: 0
+                if (q.status != diskStatus) {
+                    q.status = diskStatus
+                    anyMemoryChanged = true
+                    if (lesson.id == activeLessonId) {
+                        changedQuestionIdsInActiveLesson.add(q.id)
+                    }
+                }
+            }
+        }
+
+        if (anyMemoryChanged) {
+            val activeLesson = currentLesson
+            if (activeLesson != null && changedQuestionIdsInActiveLesson.isNotEmpty()) {
+                val updatedGuessed = guessedItems.toMutableSet()
+                for (q in activeLesson.questions) {
+                    if (q.id in changedQuestionIdsInActiveLesson) {
+                        if (q.status >= maxStatusValue) {
+                            updatedGuessed.add(q.id)
+                        } else {
+                            updatedGuessed.remove(q.id)
+                        }
+                    }
+                }
+                guessedItems = updatedGuessed
+            }
+            statusRevision++
+        }
+    }
 
     LaunchedEffect(lastGuessedItem, pulseTrigger) {
         if (lastGuessedItem != null && distinctionTimeSeconds > 0) {
@@ -1324,6 +1478,8 @@ fun LabellingGameScreen(
                     lesson.lastVisitEndTime = endTime
                 },
             )
+            // Przed każdą lekcją/slajdem sprawdzamy, czy na serwerze jest nowszy progres z innego urządzenia
+            UserProgressSyncManager.syncNow(context)
         } else if (activity?.isChangingConfigurations != true) {
             SlideVisitTracker.exitCurrentSlide(context)
         }
@@ -1870,63 +2026,83 @@ fun LabellingGameScreen(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                // 1. Hide Keyboard Button
-                IconButton(
-                    onClick = {
-                        isInputFocused = false
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                    },
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.outline_keyboard_off_24),
-                        contentDescription = "Schowaj klawiaturę",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                    // 1. Hide Keyboard Button
+                    IconButton(
+                        onClick = {
+                            isInputFocused = false
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        },
+                        modifier = Modifier.size(40.dp),
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        )
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.outline_keyboard_off_24),
+                            contentDescription = "Schowaj klawiaturę",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
 
-                // 2. Back to Chapter Button
-                Button(
-                    onClick = onBackToChapter,
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                    contentPadding = PaddingValues(horizontal = 12.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.outline_menu_book_24),
-                        contentDescription = "Rozdział"
-                    )
-                }
+                    // 2. Home Button
+                    Button(
+                        onClick = onHomeClicked,
+                        modifier = Modifier.width(42.dp),
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.baseline_home_24),
+                            contentDescription = "Ekran główny"
+                        )
+                    }
 
-                // 3. Speaker / Mute Button
-                Button(
-                    onClick = {
-                        isAudioMuted = !isAudioMuted
-                        if (isAudioMuted) {
-                            stopSpeech()
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF546E7A),
-                        contentColor = Color.White
-                    ),
-                    contentPadding = PaddingValues(horizontal = 12.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(
-                            id = if (isAudioMuted) R.drawable.mute_icon else R.drawable.speaker_icon
+                    // 3. Back to Chapter Button
+                    Button(
+                        onClick = onBackToChapter,
+                        modifier = Modifier.width(42.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.outline_menu_book_24),
+                            contentDescription = "Rozdział"
+                        )
+                    }
+
+                    // 4. Speaker / Mute Button
+                    Button(
+                        onClick = {
+                            isAudioMuted = !isAudioMuted
+                            if (isAudioMuted) {
+                                stopSpeech()
+                            }
+                        },
+                        modifier = Modifier.width(42.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF546E7A),
+                            contentColor = Color.White
                         ),
-                        contentDescription = if (isAudioMuted) "Włącz dźwięk" else "Wycisz dźwięk"
-                    )
+                        contentPadding = PaddingValues(0.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                id = if (isAudioMuted) R.drawable.mute_icon else R.drawable.speaker_icon
+                            ),
+                            contentDescription = if (isAudioMuted) "Włącz dźwięk" else "Wycisz dźwięk"
+                        )
+                    }
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.width(4.dp))
 
-                // 4. Hint Button with Lightbulbs inside
+                // 5. Hint Button with Lightbulbs inside
                 Button(
                     onClick = {
                         if (hintLevel < 2) hintLevel++
@@ -1936,19 +2112,22 @@ fun LabellingGameScreen(
                         containerColor = if (hintLevel < 2) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant,
                         contentColor = if (hintLevel < 2) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                     ),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
                 ) {
-                    Text(
-                        text = when (hintLevel) {
-                            0 -> "Podpowiedź"
-                            1 -> "Odkryj więcej"
-                            else -> "Brak podpowiedzi"
-                        },
-                        fontSize = 12.sp,
-                        maxLines = 1,
-                        softWrap = false
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    val hintButtonLabel = when (hintLevel) {
+                        0 -> "Podpowiedź"
+                        1 -> "Pokaż odpowiedzi"
+                        else -> null
+                    }
+                    if (hintButtonLabel != null) {
+                        Text(
+                            text = hintButtonLabel,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                    }
                     Icon(
                         imageVector = Icons.Rounded.Lightbulb,
                         contentDescription = "Podpowiedź 1",
