@@ -1027,11 +1027,7 @@
           "audio": "Podaj nazwę narządu czepnego, który występuje u obu tasiemców, uzbrojonego i nieuzbrojonego.",
           "empty": "__________",
           "hint1": "przy______",
-          "accepted_answers": [
-            "przyssawki",
-            "cztery przyssawki",
-            "przyssawka"
-          ],
+          "accepted_answers": ["przyssawki","cztery przyssawki"],
           "status": 0,
           "label_x": 227,
           "label_y": 160,
@@ -1341,7 +1337,7 @@
             "umyć",
             "myć",
             "myciem",
-            "umyciem"
+            "umycie"
           ],
           "status": 0,
           "label_x": 260,
