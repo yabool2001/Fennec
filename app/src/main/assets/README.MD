@@ -9,12 +9,15 @@
 | label_x (lub label_px_x) | Float | 0.0 | Pozycja pozioma (oś X) lewego górnego rogu etykiety względem canvas_width (np. 0.0 – 819.0). |
 | label_y (lub label_px_y) | Float | 0.0 | Pozycja pionowa (oś Y) lewego górnego rogu etykiety względem canvas_height (np. 0.0 – 596.0). |
 | label_width (lub label_widht) | Float | 0.0 (auto) | Szerokość ramki względem canvas_width. Wartość 0.0 lub brak parametru dopasowuje szerokość do tekstu. |
-| label_border_width | Float | 1.5 | Grubość obramowania etykiety w dp (0.0 wyłącza ramkę; dowolna liczba >= 0). |
-| label_background_color | String | #FFFFFF | Kolor tła etykiety: kod HEX ("#RRGGBB", "#AARRGGBB", "0xRRGGBB") lub "transparent" (brak tła i ramki). |
-| label_alpha | Float | 0.85 (tło) / 1.0 (ramka) | Przezroczystość tła oraz ramki etykiety od 0.0 (całkowicie przezroczysta, ukrywa też ramkę) do 1.0 (pełne krycie). |
+| label_border_width | Float | 1.5 | Grubość obramowania etykiety w dp (0.0 wyłącza ramkę; dowolna liczba > 0 rysuje ramkę niezależnie od `label_background_color`). |
+| label_border_color | String | #000000 (#001F3F po odgadnięciu w answers) | Kolor obramowania etykiety (ma zastosowanie wyłącznie gdy `label_border_width` > 0): kod HEX ("#RRGGBB", "#AARRGGBB", "0xRRGGBB", "RRGGBB") lub "transparent". |
+| label_background_color | String | #FFFFFF | Kolor wypełnienia tła etykiety (nie wpływa na widoczność ramki): kod HEX ("#RRGGBB", "#AARRGGBB", "0xRRGGBB", "RRGGBB") lub "transparent" (brak tła). |
+| label_alpha | Float | 0.85 (tło) / 1.0 (ramka) | Przezroczystość etykiety od 0.0 (całkowicie przezroczyste tło; nie ukrywa ramki, gdy `label_border_width` > 0) do 1.0 (pełne krycie). Wartości z zakresu (0.0, 1.0] skalują krycie tła i obramowania. |
 | text_size | Float | 13.0 | Rozmiar czcionki tekstu w sp (np. 11.0, 13.0, 16.0). |
+| text_color | String | #000000 (lub wg statusu w answers) | Kolor tekstu: kod HEX ("#RRGGBB", "#AARRGGBB", "0xRRGGBB", "RRGGBB"). W `answers` stosowany po pełnym opanowaniu hasła (`status` = 5). |
 | text_alignment | String | "center" | Wyrównanie tekstu w etykiecie. Dopuszczalne wartości: "left", "center", "right", "justify". |
 | text_underline | Int | 0 | Podkreślenie tekstu. Dopuszczalne wartości: 1 (podkreślony) lub 0 (brak podkreślenia). |
+| audio | String | "" (brak) | Tekst odczytywany głosem (TTS) po kliknięciu etykiety (gdy dźwięk nie jest wyciszony). |
 
 ### 2. Parametry występujące wyłącznie w answers
 

@@ -81,6 +81,7 @@ data class QuestionData(
     val labelPositions: List<Pair<Float, Float>>,
     val labelWidthPx: Float = 0f,
     val borderWidth: Float = 1.5f,
+    val labelBorderColor: Color? = null,
     val textUnderline: Int = 0,
     val textColor: Color? = null,
     val labelBackgroundColor: Color? = null,
@@ -99,6 +100,7 @@ data class DescriptionData(
     val labelPositions: List<Pair<Float, Float>>,
     val labelWidthPx: Float = 0f,
     val borderWidth: Float = 1.5f,
+    val labelBorderColor: Color? = null,
     val textUnderline: Int = 0,
     val textColor: Color? = null,
     val labelBackgroundColor: Color? = null,
@@ -121,6 +123,26 @@ data class LessonData(
     val audio: String = "",
     var lastVisitEndTime: String? = null
 )
+
+fun parseOptionalJsonColor(rawColorStr: String): Color? {
+    val trimmed = rawColorStr.trim()
+    if (trimmed.isEmpty()) return null
+    if (trimmed.equals("transparent", ignoreCase = true)) {
+        return Color.Transparent
+    }
+    val hex = if (trimmed.startsWith("0x") || trimmed.startsWith("0X")) {
+        "#" + trimmed.substring(2)
+    } else if (!trimmed.startsWith("#")) {
+        "#$trimmed"
+    } else {
+        trimmed
+    }
+    return try {
+        Color(android.graphics.Color.parseColor(hex))
+    } catch (_: Exception) {
+        null
+    }
+}
 
 fun parseTextAlign(alignStr: String): TextAlign {
     return when (alignStr.lowercase()) {
@@ -785,34 +807,14 @@ fun loadLessons(context: Context, databaseId: Int): List<LessonData> {
                 val borderWidthVal = if (qObj.has("label_border_width")) {
                     qObj.optDouble("label_border_width", 1.5).toFloat()
                 } else 1.5f
+                val labelBorderColorVal = parseOptionalJsonColor(qObj.optString("label_border_color", ""))
 
                 val textUnderlineVal = qObj.optInt("text_underline", 0)
                 val textAlignmentVal = qObj.optString("text_alignment", "center")
                 val textSizeVal = qObj.optDouble("text_size", 13.0).toFloat()
 
-                val textColorHex = qObj.optString("text_color", "")
-                val textColorVal = if (textColorHex.isNotEmpty()) {
-                    val hex = if (textColorHex.startsWith("0x") || textColorHex.startsWith("0X")) {
-                        "#" + textColorHex.substring(2)
-                    } else if (!textColorHex.startsWith("#")) {
-                        "#$textColorHex"
-                    } else textColorHex
-                    try { Color(android.graphics.Color.parseColor(hex)) } catch (_: Exception) { null }
-                } else null
-
-                val labelBgHex = qObj.optString("label_background_color", "")
-                val labelBgColor = if (labelBgHex.isNotEmpty()) {
-                    if (labelBgHex.equals("transparent", ignoreCase = true)) {
-                        Color.Transparent
-                    } else {
-                        val bgHex = if (labelBgHex.startsWith("0x") || labelBgHex.startsWith("0X")) {
-                            "#" + labelBgHex.substring(2)
-                        } else if (!labelBgHex.startsWith("#")) {
-                            "#$labelBgHex"
-                        } else labelBgHex
-                        try { Color(android.graphics.Color.parseColor(bgHex)) } catch (e: Exception) { null }
-                    }
-                } else null
+                val textColorVal = parseOptionalJsonColor(qObj.optString("text_color", ""))
+                val labelBgColor = parseOptionalJsonColor(qObj.optString("label_background_color", ""))
 
                 val labelAlphaVal = if (qObj.has("label_alpha")) qObj.optDouble("label_alpha", 1.0).toFloat() else null
 
@@ -834,6 +836,7 @@ fun loadLessons(context: Context, databaseId: Int): List<LessonData> {
                         labelPositions = labelPositions,
                         labelWidthPx = labelWidthPx,
                         borderWidth = borderWidthVal,
+                        labelBorderColor = labelBorderColorVal,
                         textUnderline = textUnderlineVal,
                         textColor = textColorVal,
                         labelBackgroundColor = labelBgColor,
@@ -864,34 +867,14 @@ fun loadLessons(context: Context, databaseId: Int): List<LessonData> {
                 val borderWidthVal = if (dObj.has("label_border_width")) {
                     dObj.optDouble("label_border_width", 1.5).toFloat()
                 } else 1.5f
+                val dLabelBorderColorVal = parseOptionalJsonColor(dObj.optString("label_border_color", ""))
 
                 val textUnderlineVal = dObj.optInt("text_underline", 0)
                 val dTextAlignmentVal = dObj.optString("text_alignment", "center")
                 val dTextSizeVal = dObj.optDouble("text_size", 13.0).toFloat()
 
-                val dTextColorHex = dObj.optString("text_color", "")
-                val dTextColorVal = if (dTextColorHex.isNotEmpty()) {
-                    val hex = if (dTextColorHex.startsWith("0x") || dTextColorHex.startsWith("0X")) {
-                        "#" + dTextColorHex.substring(2)
-                    } else if (!dTextColorHex.startsWith("#")) {
-                        "#$dTextColorHex"
-                    } else dTextColorHex
-                    try { Color(android.graphics.Color.parseColor(hex)) } catch (_: Exception) { null }
-                } else null
-
-                val dLabelBgHex = dObj.optString("label_background_color", "")
-                val dLabelBgColor = if (dLabelBgHex.isNotEmpty()) {
-                    if (dLabelBgHex.equals("transparent", ignoreCase = true)) {
-                        Color.Transparent
-                    } else {
-                        val bgHex = if (dLabelBgHex.startsWith("0x") || dLabelBgHex.startsWith("0X")) {
-                            "#" + dLabelBgHex.substring(2)
-                        } else if (!dLabelBgHex.startsWith("#")) {
-                            "#$dLabelBgHex"
-                        } else dLabelBgHex
-                        try { Color(android.graphics.Color.parseColor(bgHex)) } catch (e: Exception) { null }
-                    }
-                } else null
+                val dTextColorVal = parseOptionalJsonColor(dObj.optString("text_color", ""))
+                val dLabelBgColor = parseOptionalJsonColor(dObj.optString("label_background_color", ""))
 
                 val dLabelAlphaVal = if (dObj.has("label_alpha")) dObj.optDouble("label_alpha", 1.0).toFloat() else null
 
@@ -909,6 +892,7 @@ fun loadLessons(context: Context, databaseId: Int): List<LessonData> {
                         labelPositions = labelPositions,
                         labelWidthPx = labelWidthPx,
                         borderWidth = borderWidthVal,
+                        labelBorderColor = dLabelBorderColorVal,
                         textUnderline = textUnderlineVal,
                         textColor = dTextColorVal,
                         labelBackgroundColor = dLabelBgColor,
@@ -1819,10 +1803,14 @@ fun LabellingGameScreen(
                             baseColor.copy(alpha = alphaVal)
                         }
 
-                        val borderAlpha = desc.labelAlpha ?: 1.0f
+                        val borderAlphaFactor = desc.labelAlpha?.takeIf { it > 0f } ?: 1.0f
+                        val baseDescBorderColor = desc.labelBorderColor ?: Color.Black
+                        val finalDescBorderColor = baseDescBorderColor.copy(
+                            alpha = (baseDescBorderColor.alpha * borderAlphaFactor).coerceIn(0f, 1f)
+                        )
                         val boxWidthMod = if (labelWidthDp != null) Modifier.width(labelWidthDp) else Modifier
-                        val borderMod = if (borderWidthDp > 0.dp && borderAlpha > 0f && !isTransparentBg) {
-                            Modifier.border(borderWidthDp, Color.Black.copy(alpha = borderAlpha), RoundedCornerShape(scaledCorner))
+                        val borderMod = if (borderWidthDp > 0.dp && finalDescBorderColor.alpha > 0f) {
+                            Modifier.border(borderWidthDp, finalDescBorderColor, RoundedCornerShape(scaledCorner))
                         } else Modifier
                         val descClickMod = if (desc.audio.isNotEmpty()) {
                             Modifier.clickable {
@@ -1906,12 +1894,16 @@ fun LabellingGameScreen(
                         baseColor.copy(alpha = alphaVal)
                     }
 
-                    val baseBorderColor = if (isGuessed) Color(0xFF001F3F) else Color.Black
-                    val borderAlpha = question.labelAlpha ?: 1.0f
+                    val defaultBorderColor = if (isGuessed) Color(0xFF001F3F) else Color.Black
+                    val baseBorderColor = question.labelBorderColor ?: defaultBorderColor
+                    val borderAlphaFactor = question.labelAlpha?.takeIf { it > 0f } ?: 1.0f
+                    val finalBorderColor = baseBorderColor.copy(
+                        alpha = (baseBorderColor.alpha * borderAlphaFactor).coerceIn(0f, 1f)
+                    )
 
                     val boxWidthMod = if (labelWidthDp != null) Modifier.width(labelWidthDp) else Modifier
-                    val borderMod = if (borderWidthDp > 0.dp && borderAlpha > 0f && !isTransparentBg) {
-                        Modifier.border(borderWidthDp, baseBorderColor.copy(alpha = borderAlpha), RoundedCornerShape(scaledCorner))
+                    val borderMod = if (borderWidthDp > 0.dp && finalBorderColor.alpha > 0f) {
+                        Modifier.border(borderWidthDp, finalBorderColor, RoundedCornerShape(scaledCorner))
                     } else Modifier
 
                     val questionTextColor = if (question.status >= maxStatusValue && question.textColor != null) {
