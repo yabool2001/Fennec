@@ -846,7 +846,7 @@
     {
       "id": 12,
       "title": "",
-      "audio": "Marcin Luter zapoczątkował reformację w 1517 roku, a już rok później w Polsce pojawili się pierwsi protestanci. Reformacja to ruch odnowy kościoła, a protestanci to wszyscy zwolennicy tych zmian. W tej lekcji podaj nurty reformacji i grupy społecznej, w których się one przyjęły.",
+      "audio": "Reformacja to ruch odnowy kościoła zbudowany wokół tez o odpustach Marcina Lutra, a protestanci to zwolennicy tych zmian. W tej lekcji określ jakie było nastawienie wśród szlachty, duchowieństwa i u króla Zygmunta Starego do protestantów w Polsce.",
       "working_area_background_color": "#FFFFFF",
       "canvas_width": 620,
       "canvas_height": 400,
@@ -854,7 +854,7 @@
         {
           "id": 1,
           "text": "Tolerancja religijna w Polsce i Litwie",
-          "audio": "Marcin Luter zapoczątkował reformację w 1517 roku, a już rok później w Polsce pojawili się pierwsi protestanci. Reformacja to ruch odnowy kościoła, a protestanci to wszyscy zwolennicy tych zmian. W tej lekcji podaj nurty reformacji i grupy społecznej, w których się one przyjęły.",
+          "audio": "Reformacja to ruch odnowy kościoła zbudowany wokół tez o odpustach Marcina Lutra, a protestanci to zwolennicy tych zmian. W tej lekcji określ jakie było nastawienie wśród szlachty, duchowieństwa i u króla Zygmunta Starego do protestantów w Polsce.",
           "status": 0,
           "label_x": 0,
           "label_y": 0,
@@ -922,14 +922,16 @@
           "text_size": 14,
           "text_underline": 0,
           "text_alignment": "center",
-          "label_alpha": 1
+          "label_alpha": 1,
+          "picture_src": "his_000009_3",
+          "picture_alpha": 1
         }
       ]
     },
     {
       "id": 13,
       "title": "",
-      "audio": "Marcin Luter zapoczątkował reformację w 1517 roku, a już rok później w Polsce pojawili się pierwsi protestanci. Reformacja to ruch odnowy kościoła, a protestanci to wszyscy zwolennicy tych zmian. W tej lekcji podaj nurty reformacji i grupy społecznej, w których się one przyjęły.",
+      "audio": "",
       "working_area_background_color": "#FFFFFF",
       "canvas_width": 620,
       "canvas_height": 400,
